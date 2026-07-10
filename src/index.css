@@ -1,0 +1,79 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300,400i,500i,700i,900i&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-purple: #7c3aed;
+  --color-brand-purple-light: #a78bfa;
+  --color-brand-dark: #0c0a1a;
+  --color-brand-card: #13111f;
+  --color-brand-gray: #8a95a5;
+  --font-sans: "Satoshi", sans-serif;
+  --font-serif: "Satoshi", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0c0a1a] text-white overflow-x-hidden;
+    margin: 0;
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.2)] rounded-2xl;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Inverted border-radius (kept for fallback, SVGs are primary) */
+.curve-scoop-left {
+  background: radial-gradient(circle at 0% 100%, #13111f 28px, #0c0a1a 28px);
+}
+.curve-scoop-right {
+  background: radial-gradient(circle at 100% 100%, #13111f 28px, #0c0a1a 28px);
+}
+
+@media print {
+  @page {
+    size: 1920px 1080px; /* Force 16:9 landscape aspect ratio */
+    margin: 0;
+  }
+  body, html {
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  /* Hide the print button when actually printing */
+  .no-print {
+    display: none !important;
+  }
+  /* Ensure background blurs print correctly in some browsers */
+  .backdrop-blur-xl, .backdrop-blur-2xl, .backdrop-blur-md {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    /* Optional: Provide a solid fallback color here if needed, but modern Chrome prints backdrop-filters okay if hardware acceleration is used, though it varies. Usually just enforcing exact color is enough. */
+  }
+}
+
+/* Hide scrollbar everywhere */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
