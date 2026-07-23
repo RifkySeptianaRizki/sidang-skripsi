@@ -1,0 +1,234 @@
+{
+  "window": {
+    "from": null,
+    "to": null,
+    "orderPrefix": null,
+    "orderIds": []
+  },
+  "k1": {
+    "metric": "K1",
+    "name": "Reliabilitas Idempotensi",
+    "value": 100,
+    "nTotal": 573,
+    "nBad": 0,
+    "nReplay": 174,
+    "duplicatesFlagged": 174,
+    "flaggedRatio": 30.36649214659686,
+    "threshold": {
+      "value": 99,
+      "idealNBad": 0
+    },
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": []
+    },
+    "N_total": 573,
+    "N_bad": 0,
+    "N_replay": 174
+  },
+  "k2": {
+    "metric": "K2",
+    "name": "Akurasi Rekonsiliasi",
+    "value": 99.23076923076923,
+    "rawValue": 84.31372549019608,
+    "allSampleValue": 84.31372549019608,
+    "nSample": 130,
+    "nMatch": 129,
+    "nError": 0,
+    "allSample": 153,
+    "allMatch": 129,
+    "allError": 23,
+    "excludedFromFinalSample": 23,
+    "providerNotFound": 23,
+    "providerNotFoundExcluded": 23,
+    "validProviderSample": 130,
+    "providerKnown": true,
+    "bab4Eligible": true,
+    "eligibilityStatus": "passed",
+    "invalidReason": null,
+    "threshold": {
+      "value": 98
+    },
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": []
+    },
+    "N_sample": 130,
+    "N_match": 129,
+    "N_error": 0,
+    "N_all_sample": 153,
+    "N_all_match": 129,
+    "N_all_error": 23,
+    "N_provider_not_found": 23,
+    "N_valid_provider_sample": 130,
+    "N_excluded_from_final_sample": 23,
+    "providerNotFoundRatio": 0.1503267973856209,
+    "dataQualityStatus": "provider_not_found_excluded_from_k2_final",
+    "diagnosticNote": "K2 raw/all-sample tetap dilaporkan sebagai diagnostic; providerNotFound local/synthetic dikeluarkan dari denominator final.",
+    "exclusionNote": "23 ReconciliationResult non-provider-valid dikeluarkan dari denominator K2 final dan tetap dilaporkan sebagai diagnostic."
+  },
+  "k3": {
+    "metric": "K3",
+    "name": "Kinerja Sinkronisasi Publikasi",
+    "convTimeline": 1,
+    "nSuccess": 356,
+    "nSuccProvider": 356,
+    "nTimeline": 356,
+    "latency": {
+      "median": 168.5,
+      "p95": 512.5,
+      "p99": 1223.3499999999933,
+      "medianMs": 168.5,
+      "p95Ms": 512.5,
+      "p99Ms": 1223.3499999999933,
+      "sampleSize": 356
+    },
+    "latencies": {
+      "median": 168.5,
+      "p95": 512.5,
+      "p99": 1223.3499999999933,
+      "medianMs": 168.5,
+      "p95Ms": 512.5,
+      "p99Ms": 1223.3499999999933,
+      "sampleSize": 356
+    },
+    "threshold": {
+      "convTimeline": 0.95,
+      "convTimelineMin": 0.95,
+      "medianMs": 500,
+      "medianMaxMs": 500,
+      "p95Ms": 3000,
+      "p95MaxMs": 3000,
+      "minSuccessForTailLatency": 15
+    },
+    "sampleEligible": true,
+    "sampleStatus": "sufficient_sample",
+    "interpretationNote": null,
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": []
+    },
+    "N_succ_provider": 356,
+    "N_timeline": 356
+  },
+  "k4": {
+    "metric": "K4",
+    "name": "Kesegaran SSE",
+    "latency": {
+      "median": 32,
+      "p95": 48,
+      "p99": 49,
+      "medianMs": 32,
+      "p95Ms": 48,
+      "p99Ms": 49,
+      "sampleSize": 5000
+    },
+    "medianMs": 32,
+    "p95Ms": 48,
+    "p99Ms": 49,
+    "sampleSize": 5000,
+    "threshold": {
+      "medianMs": 50,
+      "medianMaxMs": 50,
+      "p95Ms": 100,
+      "p95MaxMs": 100,
+      "p99Ms": 250,
+      "p99MaxMs": 250,
+      "minSampleSize": 100
+    },
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": []
+    }
+  },
+  "k5": {
+    "metric": "K5",
+    "name": "Cakupan Audit End-to-End",
+    "value": 100,
+    "nTx": 459,
+    "nCompleteAll": 459,
+    "nSuccess": 356,
+    "nCompleteSuccess": 356,
+    "n": 459,
+    "completeCount": 459,
+    "successTotal": 356,
+    "completeSuccessCount": 356,
+    "coverageAll": 100,
+    "coverageSuccess": 100,
+    "breakdown": {
+      "missingWebhook": 0,
+      "statusInconsistent": 0,
+      "ledgerUnbalanced": 0,
+      "missingTimelinePublication": 0
+    },
+    "anomalies": [],
+    "threshold": {
+      "coverageAll": 95,
+      "coverageAllMin": 95,
+      "coverageSuccess": 99,
+      "coverageSuccessMin": 99,
+      "minTransactionsForFinalCoverage": 50
+    },
+    "sampleEligible": true,
+    "sampleStatus": "sufficient_sample",
+    "interpretationNote": null,
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": []
+    }
+  },
+  "thresholds": {
+    "K1": {
+      "value": 99,
+      "idealNBad": 0
+    },
+    "K2": {
+      "value": 98
+    },
+    "K3": {
+      "convTimeline": 0.95,
+      "convTimelineMin": 0.95,
+      "medianMs": 500,
+      "medianMaxMs": 500,
+      "p95Ms": 3000,
+      "p95MaxMs": 3000,
+      "minSuccessForTailLatency": 15
+    },
+    "K4": {
+      "medianMs": 50,
+      "medianMaxMs": 50,
+      "p95Ms": 100,
+      "p95MaxMs": 100,
+      "p99Ms": 250,
+      "p99MaxMs": 250,
+      "minSampleSize": 100
+    },
+    "K5": {
+      "coverageAll": 95,
+      "coverageAllMin": 95,
+      "coverageSuccess": 99,
+      "coverageSuccessMin": 99,
+      "minTransactionsForFinalCoverage": 50
+    }
+  }
+}

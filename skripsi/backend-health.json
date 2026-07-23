@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-06-04T16:48:12.497Z",
+  "ok": true,
+  "status": "backend_available",
+  "backendBaseUrl": "http://localhost:4000",
+  "apiBaseUrl": "http://localhost:4000/api",
+  "health": {
+    "ok": true,
+    "service": "fundraising-backend",
+    "timestamp": "2026-06-04T16:48:12.495Z",
+    "database": "connected",
+    "data": {
+      "status": "healthy"
+    }
+  },
+  "backendCrashAfterS2": false
+}

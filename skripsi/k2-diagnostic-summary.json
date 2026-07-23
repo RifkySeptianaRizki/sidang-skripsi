@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-06-04T16:48:40.922Z",
+  "finalValue": 99.23076923076923,
+  "rawValue": 84.31372549019608,
+  "validProviderSample": 130,
+  "providerNotFound": 23,
+  "excludedFromFinalSample": 23,
+  "allSample": 153,
+  "allMatch": 129,
+  "allError": 23,
+  "nError": 0,
+  "bab4Eligible": true,
+  "insufficientReason": null,
+  "status": "PASS",
+  "sourceNote": "K2 diagnostic fields are derived metrics from ReconciliationResult/API/CSV, not raw ReconciliationResult columns.",
+  "sourceMetricStatus": "passed"
+}

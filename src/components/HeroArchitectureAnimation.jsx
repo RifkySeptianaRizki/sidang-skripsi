@@ -189,12 +189,12 @@ export default function HeroArchitectureAnimation() {
           </div>
 
           <div className="row-start-2 col-start-2 relative"><NodeCard step={7} icon={RefreshCcw} title="Reconciliation" badge="K2 Provider↔Internal" connectTo={['down']} /></div>
-          <div className="row-start-2 col-start-3 relative"><NodeCard step={6} icon={Database} title="DonationLedger" badge="Single Source of Truth" highlightColor="emerald" connectTo={['left']} /></div>
+          <div className="row-start-2 col-start-3 relative"><NodeCard step={6} icon={Database} title="DonationLedger" badge="Ledger Operasional" highlightColor="emerald" connectTo={['left']} /></div>
           <div className="row-start-2 col-start-4 relative"><NodeCard step={5} icon={CreditCard} title="Payment Transaction" connectTo={['left']} /></div>
 
           {/* Row 3: Left to Right */}
           <div className="row-start-3 col-start-2 relative"><NodeCard step={8} icon={Radio} title="Timeline & SSE" badge="K3, K4 Real-time" connectTo={['right']} /></div>
-          <div className="row-start-3 col-start-3 relative"><NodeCard step={9} icon={Link2} title="Audit Chain" badge="K5 End-to-End" highlightColor="emerald" connectTo={['right']} /></div>
+          <div className="row-start-3 col-start-3 relative"><NodeCard step={9} icon={Link2} title="Empat Pemeriksaan K5" badge="K5 End-to-End" highlightColor="emerald" connectTo={['right']} /></div>
           
           {/* Panel Kesimpulan (Elegan & Detail) */}
           <div className="col-start-4 row-start-3 flex items-center justify-center h-full p-0 md:p-1 relative z-10">

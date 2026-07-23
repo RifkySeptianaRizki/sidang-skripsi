@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, HelpCircle, Target, BookOpen, Microscope, CheckCircle2, XCircle, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, List } from 'lucide-react';
+import { HelpCircle, Target, BookOpen, Microscope, CheckCircle2, XCircle, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import KerangkaBerpikir from './KerangkaBerpikir';
 import MetodePenelitian from './MetodePenelitian';
@@ -14,20 +14,26 @@ export default function Hero({ printConfig, onPrintReq }) {
   const [slide, setSlide] = useState(printConfig ? printConfig.slide : 0);
   const [activeAccordion, setActiveAccordion] = useState(printConfig?.activeAccordion || 'konsep');
   const [activeSlide2Accordion, setActiveSlide2Accordion] = useState(printConfig?.activeSlide2Accordion || 'rumusan');
+  const [activeSlide5Idx, setActiveSlide5Idx] = useState(printConfig?.activeIdx ?? 0);
+  const [activeSlide6Idx, setActiveSlide6Idx] = useState(-1);
+  const [activeSlide8Panel, setActiveSlide8Panel] = useState(printConfig?.activeSlide8Panel || 'awal');
+  const [activeSlide9Panel, setActiveSlide9Panel] = useState(printConfig?.activeSlide9Panel || 'kesimpulan');
   const [isSimpleMode, setIsSimpleMode] = useState(false);
 
   // Shared navigation helpers
   const goNext = useCallback(() => {
     setSlide((prev) => {
       if (prev === 3) return 5;
-      return prev >= 10 ? 0 : prev + 1;
+      if (prev >= 10) return 0;
+      return prev + 1;
     });
   }, []);
 
   const goPrev = useCallback(() => {
     setSlide((prev) => {
       if (prev === 5) return 3;
-      return prev <= 0 ? 10 : prev - 1;
+      if (prev <= 0) return 10;
+      return prev - 1;
     });
   }, []);
 
@@ -36,6 +42,56 @@ export default function Hero({ printConfig, onPrintReq }) {
       goNext();
     } else if (e.key === 'ArrowLeft') {
       goPrev();
+    } else if (e.key === 'ArrowDown') {
+      if (slide === 2) {
+        const list = ['rumusan', 'tujuan', 'manfaat'];
+        setActiveSlide2Accordion((prev) => {
+          const idx = list.indexOf(prev);
+          if (idx === -1) return list[0];
+          return list[(idx + 1) % list.length];
+        });
+      } else if (slide === 3) {
+        const list = ['konsep', 'teori', 'komponen', 'gap'];
+        setActiveAccordion((prev) => {
+          const idx = list.indexOf(prev);
+          if (idx === -1) return list[0];
+          return list[(idx + 1) % list.length];
+        });
+      } else if (slide === 5) {
+        setActiveSlide5Idx((prev) => (prev + 1) % 4);
+      } else if (slide === 6) {
+        // -1=dataset, 0..4=K1-K5
+        setActiveSlide6Idx((prev) => (prev + 1) > 4 ? -1 : prev + 1);
+      } else if (slide === 8) {
+        setActiveSlide8Panel('lanjutan');
+      } else if (slide === 9) {
+        setActiveSlide9Panel('saran');
+      }
+    } else if (e.key === 'ArrowUp') {
+      if (slide === 2) {
+        const list = ['rumusan', 'tujuan', 'manfaat'];
+        setActiveSlide2Accordion((prev) => {
+          const idx = list.indexOf(prev);
+          if (idx === -1) return list[list.length - 1];
+          return list[(idx - 1 + list.length) % list.length];
+        });
+      } else if (slide === 3) {
+        const list = ['konsep', 'teori', 'komponen', 'gap'];
+        setActiveAccordion((prev) => {
+          const idx = list.indexOf(prev);
+          if (idx === -1) return list[list.length - 1];
+          return list[(idx - 1 + list.length) % list.length];
+        });
+      } else if (slide === 5) {
+        setActiveSlide5Idx((prev) => (prev - 1 + 4) % 4);
+      } else if (slide === 6) {
+        // -1=dataset, 0..4=K1-K5
+        setActiveSlide6Idx((prev) => (prev - 1) < -1 ? 4 : prev - 1);
+      } else if (slide === 8) {
+        setActiveSlide8Panel('awal');
+      } else if (slide === 9) {
+        setActiveSlide9Panel('kesimpulan');
+      }
     } else if (e.key === 'Escape' || e.key === 'f' || e.key === 'F') {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch((err) => {
@@ -47,7 +103,7 @@ export default function Hero({ printConfig, onPrintReq }) {
         }
       }
     }
-  }, [goNext, goPrev]);
+  }, [goNext, goPrev, slide]);
 
   useEffect(() => {
     if (printConfig) return;
@@ -56,8 +112,8 @@ export default function Hero({ printConfig, onPrintReq }) {
   }, [handleKeyDown, printConfig]);
 
   return (
-    <div className="min-h-screen bg-blue-100 font-sans py-10 flex flex-col justify-center overflow-x-hidden">
-      <div className="w-[96%] max-w-[1600px] mx-auto relative">
+    <div className="min-h-screen bg-[#F8F7F4] font-sans py-6 md:py-10 flex flex-col justify-center overflow-x-hidden">
+      <div className="w-[97%] max-w-[1880px] mx-auto relative">
 
         {/* ═══════════════════════════════════════════════════
             TOP SECTION: two white "wings" on the sides
@@ -98,7 +154,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                 onClick={() => {
                   if (slide === 4) setIsSimpleMode(!isSimpleMode);
                 }}
-                className={`text-lg md:text-2xl font-bold text-[#007BFF] tracking-widest uppercase transition-all inline-block ${slide === 4 ? 'cursor-pointer hover:text-blue-700 hover:scale-105 active:scale-95' : ''}`}
+                className={`text-lg md:text-2xl font-bold text-[#0057FF] tracking-widest uppercase transition-all inline-block ${slide === 4 ? 'cursor-pointer hover:text-blue-700 hover:scale-105 active:scale-95' : ''}`}
                 title={slide === 4 ? "Klik untuk mengganti mode tampilan" : ""}
               >
                 {slide === 0 ? 'Pendahuluan' : slide === 1 ? 'Latar Belakang' : slide === 2 ? 'Rumusan, Tujuan & Manfaat' : slide === 3 ? 'TINJAUAN PUSTAKA' : slide === 4 ? 'Kerangka Berpikir' : slide === 5 ? 'METODOLOGI PENELITIAN' : slide === 6 ? 'HASIL PENELITIAN' : slide === 7 ? 'PEMBAHASAN' : slide === 8 ? 'KETERBATASAN PENELITIAN' : slide === 9 ? 'Kesimpulan & Saran' : 'Terima Kasih'}
@@ -164,11 +220,11 @@ export default function Hero({ printConfig, onPrintReq }) {
                     className="text-base sm:text-lg md:text-xl lg:text-[24px] xl:text-[28px] font-bold text-brand-dark leading-[1.4] w-full max-w-full px-4 relative z-10"
                   >
                     EVALUASI EMPIRIS ARSITEKTUR{' '}
-                    <em className="font-sans italic text-[#007BFF]">
+                    <em className="font-sans italic text-[#0057FF]">
                       ENGINEERED TRANSPARENCY
                     </em><br className="hidden md:block" />
                     DALAM MENDUKUNG TRANSPARANSI DAN AKUNTABILITAS<br className="hidden md:block" />
-                    TRANSAKSI DONASI PADA PLATFORM FILANTROPI <em className="font-sans italic text-[#007BFF]">LUMINAFUND</em>
+                    TRANSAKSI DONASI PADA PLATFORM FILANTROPI <em className="font-sans italic text-[#0057FF]">LUMINAFUND</em>
                   </motion.h1>
 
                   {/* Author & Supervisors Badges (Separated Glossy Blue Glassmorphism) */}
@@ -183,8 +239,8 @@ export default function Hero({ printConfig, onPrintReq }) {
                                     bg-gradient-to-b from-blue-100/40 to-blue-200/30 
                                     backdrop-blur-md border border-white/50 
                                     shadow-[inset_0_2px_1px_rgba(255,255,255,0.8),_inset_0_-2px_4px_rgba(0,0,0,0.05)]">
-                      <span className="text-[10px] md:text-xs text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Pembimbing 1</span>
-                      <span className="text-blue-950 font-bold text-sm md:text-base">Fathoni Mahardika, S.Kom., M.T.</span>
+                      <span className="text-xs md:text-sm text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Pembimbing 1</span>
+                      <span className="text-blue-950 font-bold text-base md:text-lg">Fathoni Mahardika, S.Kom., M.T.</span>
                     </div>
 
                     {/* Peneliti - Di Tengah Horisontal */}
@@ -192,9 +248,9 @@ export default function Hero({ printConfig, onPrintReq }) {
                                     bg-gradient-to-b from-blue-100/40 to-blue-200/30 
                                     backdrop-blur-md border border-white/50 
                                     shadow-[inset_0_2px_1px_rgba(255,255,255,0.8),_inset_0_-2px_4px_rgba(0,0,0,0.05)]">
-                      <span className="text-[10px] md:text-xs text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Peneliti</span>
-                      <span className="text-blue-950 font-bold text-sm md:text-base">Rifky Septiana Rizki</span>
-                      <span className="text-blue-600 text-xs md:text-sm font-semibold tracking-wide">220660121019</span>
+                      <span className="text-xs md:text-sm text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Peneliti</span>
+                      <span className="text-blue-950 font-bold text-base md:text-lg">Rifky Septiana Rizki</span>
+                      <span className="text-blue-600 text-sm md:text-base font-semibold tracking-wide">220660121019</span>
                     </div>
 
                     {/* Pembimbing 2 */}
@@ -202,8 +258,8 @@ export default function Hero({ printConfig, onPrintReq }) {
                                     bg-gradient-to-b from-blue-100/40 to-blue-200/30 
                                     backdrop-blur-md border border-white/50 
                                     shadow-[inset_0_2px_1px_rgba(255,255,255,0.8),_inset_0_-2px_4px_rgba(0,0,0,0.05)]">
-                      <span className="text-[10px] md:text-xs text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Pembimbing 2</span>
-                      <span className="text-blue-950 font-bold text-sm md:text-base">H. Dani Indra Junaedi, S.E., M.M.</span>
+                      <span className="text-xs md:text-sm text-blue-700/80 font-bold tracking-widest uppercase mb-0.5">Pembimbing 2</span>
+                      <span className="text-blue-950 font-bold text-base md:text-lg">H. Dani Indra Junaedi, S.E., M.M.</span>
                     </div>
                   </motion.div>
 
@@ -214,15 +270,30 @@ export default function Hero({ printConfig, onPrintReq }) {
                     transition={{ duration: 1, delay: 0.7 }}
                     className="w-full max-w-[90%] lg:max-w-5xl xl:max-w-6xl mt-12 -mb-10 relative z-10 flex-grow"
                   >
-                    {/* Star-like particles in the blue glow (moved to sides) */}
-                    <div className="absolute top-[20%] -left-6 w-1.5 h-1.5 bg-[#007BFF] rounded-full opacity-80 shadow-[0_0_15px_#007BFF]"></div>
-                    <div className="absolute top-[60%] -left-10 w-2 h-2 bg-[#66B2FF] rounded-full opacity-100 shadow-[0_0_20px_#66B2FF]"></div>
-                    <div className="absolute top-[30%] -right-8 w-1.5 h-1.5 bg-[#007BFF] rounded-full opacity-80 shadow-[0_0_15px_#007BFF]"></div>
-                    <div className="absolute top-[75%] -right-5 w-2 h-2 bg-[#66B2FF] rounded-full opacity-90 shadow-[0_0_20px_#66B2FF]"></div>
+                    {/* Fine blue particles on the sides */}
+                    {[
+                      ['top-[12%]', '-left-12', 'w-1', 'h-1', 'bg-[#00A3FF]', 'opacity-95'],
+                      ['top-[22%]', '-left-6', 'w-1', 'h-1', 'bg-[#38BDF8]', 'opacity-100'],
+                      ['top-[36%]', '-left-16', 'w-1.5', 'h-1.5', 'bg-[#0096FF]', 'opacity-90'],
+                      ['top-[52%]', '-left-9', 'w-1', 'h-1', 'bg-[#38BDF8]', 'opacity-100'],
+                      ['top-[68%]', '-left-14', 'w-1', 'h-1', 'bg-[#00A3FF]', 'opacity-95'],
+                      ['top-[82%]', '-left-5', 'w-1.5', 'h-1.5', 'bg-[#38BDF8]', 'opacity-95'],
+                      ['top-[14%]', '-right-10', 'w-1', 'h-1', 'bg-[#38BDF8]', 'opacity-100'],
+                      ['top-[28%]', '-right-16', 'w-1.5', 'h-1.5', 'bg-[#0096FF]', 'opacity-90'],
+                      ['top-[44%]', '-right-7', 'w-1', 'h-1', 'bg-[#00A3FF]', 'opacity-95'],
+                      ['top-[61%]', '-right-13', 'w-1', 'h-1', 'bg-[#38BDF8]', 'opacity-100'],
+                      ['top-[76%]', '-right-6', 'w-1.5', 'h-1.5', 'bg-[#0096FF]', 'opacity-90'],
+                      ['top-[88%]', '-right-15', 'w-1', 'h-1', 'bg-[#38BDF8]', 'opacity-95'],
+                    ].map(([top, side, width, height, color, opacity], idx) => (
+                      <div
+                        key={idx}
+                        className={`absolute z-30 ${top} ${side} ${width} ${height} ${color} ${opacity} rounded-full shadow-[0_0_8px_rgba(56,189,248,0.9)]`}
+                      />
+                    ))}
 
-                    {/* Intense Blue Glow behind dashboard (moved to left and right) */}
-                    <div className="absolute top-1/2 -translate-y-1/2 -left-12 w-[120px] h-[70%] bg-[#007BFF] rounded-[100%] blur-[40px] -z-10 opacity-20"></div>
-                    <div className="absolute top-1/2 -translate-y-1/2 -right-12 w-[120px] h-[70%] bg-[#66B2FF] rounded-[100%] blur-[40px] -z-10 opacity-20"></div>
+                    {/* Balanced blue glow behind the MacBook layout */}
+                    <div className="absolute top-1/2 -translate-y-1/2 -left-12 w-[140px] h-[72%] bg-[#38BDF8] rounded-[100%] blur-[44px] -z-10 opacity-22"></div>
+                    <div className="absolute top-1/2 -translate-y-1/2 -right-12 w-[140px] h-[72%] bg-[#38BDF8] rounded-[100%] blur-[44px] -z-10 opacity-22"></div>
 
                     {/* Wrapper to hold the highlights exactly on the border without clipping */}
                     <div className="relative w-full z-20">
@@ -275,41 +346,50 @@ export default function Hero({ printConfig, onPrintReq }) {
                     <div className="flex flex-col relative pl-10 md:pl-14 py-2 text-gray-700 gap-8 md:gap-10">
                       
                       {/* Garis Timeline Minimalis */}
-                      <div className="absolute left-[15px] md:left-[19px] top-6 bottom-12 w-[2px] bg-blue-200"></div>
+                      <div className="absolute left-[15px] md:left-[19px] top-6 bottom-12 w-[2px] bg-[#0057FF]/30"></div>
                       
                       {/* Konteks Makro */}
                       <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="relative">
-                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-blue-400 z-10"></div>
-                        <p className="text-[1.15rem] lg:text-[1.35rem] leading-relaxed text-gray-600 font-medium text-justify italic">
-                          <span className="font-extrabold text-[#007BFF] not-italic">Konteks Makro:</span> Akses pendidikan tinggi berperan dalam mobilitas sosial, tetapi masih dipengaruhi kondisi ekonomi. Di Sumedang, penduduk miskin pada 2025 mencapai 105,82 ribu orang atau 8,81%, sehingga bantuan pendidikan tetap dibutuhkan.
+                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-[#0057FF] z-10"></div>
+                        <p className="text-[1.35rem] lg:text-[1.65rem] leading-relaxed text-gray-700 font-medium text-justify italic">
+                          <span className="font-extrabold text-[#0057FF] not-italic">Konteks makro:</span> Pendidikan tinggi mendukung mobilitas sosial, tetapi akses masih dipengaruhi kondisi ekonomi. Di Sumedang, penduduk miskin pada 2025 mencapai <strong className="text-[#0057FF] not-italic font-black">105,82 ribu orang atau 8,81%</strong>.
                         </p>
                       </motion.div>
                       
                       {/* Konteks Mikro */}
                       <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="relative">
-                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-blue-400 z-10"></div>
-                        <p className="text-[1.5rem] lg:text-[1.8rem] leading-relaxed text-gray-800 font-medium text-justify">
-                          <span className="font-extrabold text-[#007BFF]">Konteks Mikro:</span> Penggalangan dana pendidikan kampus masih sering informal melalui rekening pribadi dan pencatatan manual. Cara ini membantu jangka pendek, tetapi belum menyediakan pencatatan yang konsisten dan dapat diaudit.
+                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-[#0057FF] z-10"></div>
+                        <p className="text-[1.35rem] lg:text-[1.65rem] leading-relaxed text-gray-800 font-medium text-justify">
+                          <span className="font-extrabold text-[#0057FF]">Konteks mikro:</span> Penggalangan dana pendidikan kampus dapat berlangsung informal melalui rekening pribadi, spreadsheet, atau pencatatan manual.
                         </p>
 
-                        <div className="mt-4 w-full flex flex-col items-center md:items-start pl-0 md:pl-4">
+                        <div className="mt-5 w-full flex flex-col items-center md:items-start">
                           <div className="w-full">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                            <div className="flex items-center gap-2 mb-4">
+                              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-red-100/80 text-red-700 font-black text-[0.95rem] lg:text-[1.05rem] uppercase tracking-wider border border-red-200/80 shadow-sm">
+                                <XCircle className="w-4 h-4 text-red-600" /> Empat Persoalan Utama
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4.5">
                               {[
-                                "Donatur sulit menelusuri status dan aliran transaksi.",
-                                "Rentan terjadi kesalahan atau duplikasi pencatatan.",
-                                "Institusi tidak memiliki jejak audit yang memadai.",
-                                "Data transaksi sulit diverifikasi secara independen."
+                                { num: "01", text: "Donatur sulit menelusuri status dan aliran transaksi." },
+                                { num: "02", text: "Pencatatan rentan salah atau duplikat." },
+                                { num: "03", text: "Institusi tidak memiliki bukti teknis yang memadai untuk verifikasi." },
+                                { num: "04", text: "Data transaksi sulit dihitung ulang secara independen." }
                               ].map((item, idx) => (
                                 <motion.div 
                                   key={idx}
-                                  initial={{ opacity: 0, scale: 0.95 }}
-                                  animate={{ opacity: 1, scale: 1 }}
-                                  transition={{ delay: 0.5 + (idx * 0.1) }}
-                                  className="bg-red-50/60 border border-red-200 p-4 rounded-3xl shadow-[0_4px_15px_rgba(239,68,68,0.05)] flex items-start gap-3 hover:bg-red-50 transition-colors"
+                                  initial={{ opacity: 0, y: 12 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ delay: 0.4 + (idx * 0.08) }}
+                                  className="group relative bg-gradient-to-br from-white via-red-50/40 to-red-100/30 border border-red-200/80 p-4 lg:p-5 rounded-2xl shadow-[0_4px_20px_rgba(239,68,68,0.06)] hover:shadow-[0_8px_30px_rgba(239,68,68,0.15)] hover:border-red-300 transition-all duration-300 flex items-start gap-3.5 backdrop-blur-md"
                                 >
-                                  <XCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                                  <span className="text-[1.2rem] lg:text-[1.4rem] text-gray-800 font-medium leading-snug">{item}</span>
+                                  <div className="flex-shrink-0 w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-gradient-to-br from-red-500 to-red-600 text-white font-black text-xs lg:text-sm flex items-center justify-center shadow-md shadow-red-500/25 group-hover:scale-110 transition-transform duration-300 mt-0.5">
+                                    {item.num}
+                                  </div>
+                                  <span className="text-[1.25rem] lg:text-[1.45rem] text-gray-800 font-semibold leading-snug pt-0.5">
+                                    {item.text}
+                                  </span>
                                 </motion.div>
                               ))}
                             </div>
@@ -317,20 +397,20 @@ export default function Hero({ printConfig, onPrintReq }) {
                         </div>
                       </motion.div>
                       
-                      {/* Masalah yang Diangkat */}
+                      {/* Risiko ketika didigitalisasi */}
                       <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }} className="relative">
-                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-blue-400 z-10"></div>
-                        <p className="text-[1.5rem] lg:text-[1.8rem] leading-relaxed text-gray-800 font-medium text-justify">
-                          <span className="font-extrabold text-[#007BFF]">Masalah yang Diangkat:</span> Digitalisasi donasi tidak otomatis menyelesaikan masalah. Integrasi payment gateway rentan terhadap duplicate webhook, race condition, inkonsistensi data, dan keterlambatan publikasi status.
+                        <div className="absolute -left-[32px] md:-left-[44px] top-2 w-4 h-4 rounded-full bg-white border-[3px] border-[#0057FF] z-10"></div>
+                        <p className="text-[1.35rem] lg:text-[1.65rem] leading-relaxed text-gray-800 font-medium text-justify">
+                          <span className="font-extrabold text-[#0057FF]">Risiko ketika didigitalisasi:</span> Integrasi payment gateway rentan terhadap duplicate webhook, race condition, ketidaksesuaian status, keterlambatan publikasi, dan jejak transaksi yang tidak lengkap.
                         </p>
                       </motion.div>
                       
-                      {/* Urgensi Penelitian */}
+                      {/* Urgensi penelitian */}
                       <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="relative mt-2">
-                        <div className="absolute -left-[32px] md:-left-[44px] top-8 w-4 h-4 rounded-full bg-[#007BFF] ring-4 ring-blue-100 z-10"></div>
-                        <div className="bg-blue-50/80 backdrop-blur-xl border border-blue-200/60 rounded-3xl p-6 md:p-7 shadow-[0_8px_30px_rgba(0,123,255,0.12)]">
+                        <div className="absolute -left-[32px] md:-left-[44px] top-8 w-4 h-4 rounded-full bg-[#0057FF] ring-4 ring-blue-100 z-10"></div>
+                        <div className="bg-[#F8F7F4] backdrop-blur-xl border-2 border-[#0057FF] rounded-3xl p-6 md:p-7 shadow-[0_8px_30px_rgba(0,87,255,0.12)]">
                           <p className="text-[1.35rem] lg:text-[1.6rem] leading-relaxed text-gray-800 font-semibold text-justify">
-                            <span className="text-[#007BFF] font-extrabold">Urgensi Penelitian:</span> Transparansi tidak cukup hanya ditampilkan melalui dashboard, tetapi harus dibangun sebagai properti teknis sistem yang dapat diukur, ditelusuri, dan dibuktikan melalui data.
+                            <span className="text-[#0057FF] font-extrabold">Urgensi penelitian:</span> Transparansi tidak cukup ditampilkan melalui dashboard, tetapi perlu dibangun sebagai properti teknis sistem yang dapat diukur, ditelusuri, dan diverifikasi melalui data.
                           </p>
                         </div>
                       </motion.div>
@@ -352,7 +432,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   <div className="flex flex-col gap-3 lg:gap-4 w-full">
                     
                     {/* 1. Rumusan Masalah */}
-                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -360,14 +440,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveSlide2Accordion(activeSlide2Accordion === 'rumusan' ? null : 'rumusan')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'rumusan' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'rumusan' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <HelpCircle className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Rumusan Masalah
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeSlide2Accordion === 'rumusan' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeSlide2Accordion === 'rumusan' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -381,16 +461,16 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="flex flex-col gap-5 pt-5">
                                 {[
-                                  "Bagaimana merancang arsitektur engineered transparency yang mengintegrasikan audit trail idempoten, unified ledger, rekonsiliasi, dan Server-Sent Events?",
-                                  "Bagaimana LuminaFund menghasilkan bukti observabel berupa log/CSV yang mencakup seluruh proses transaksi secara terintegrasi?",
-                                  "Sejauh mana arsitektur tersebut mampu mengatasi duplikasi, inkonsistensi data, keterlambatan publikasi, dan audit trail yang tidak lengkap?"
+                                  "Bagaimana arsitektur engineered transparency pada testbed LuminaFund mengintegrasikan penanganan webhook idempoten, pencatatan status dan mutasi transaksi, rekonsiliasi teknis provider–internal, DonationTimelineEvent, dan Server-Sent Events untuk membentuk bukti transaksi donasi yang dapat ditelusuri?",
+                                  "Bagaimana arsitektur tersebut menghasilkan artefak observabel berupa log, CSV, dan JSON yang dapat dihitung ulang untuk mengevaluasi transaksi dalam scope testbed?",
+                                  "Bagaimana hasil evaluasi risiko duplicate effect, ketidaksesuaian provider–internal, keterlambatan publikasi status, kesegaran telemetri SSE, dan ketidaklengkapan jejak transaksi menurut definisi operasional K1–K5 pada dataset yang diuji?"
                                 ].map((text, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.1) }}
                                     className="flex gap-4 items-start"
                                   >
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#007BFF] text-white flex items-center justify-center font-bold text-lg shadow-[0_0_12px_rgba(0,123,255,0.4)] mt-1">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-[#0057FF] text-white flex items-center justify-center font-bold text-lg shadow-[0_0_12px_rgba(0,123,255,0.4)] mt-1">
                                       {idx + 1}
                                     </div>
                                     <p className="text-[1.45rem] lg:text-[1.75rem] leading-relaxed text-gray-800 font-medium text-justify">
@@ -406,7 +486,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                     </div>
 
                     {/* 2. Tujuan Penelitian */}
-                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -414,14 +494,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveSlide2Accordion(activeSlide2Accordion === 'tujuan' ? null : 'tujuan')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'tujuan' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'tujuan' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <Target className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Tujuan Penelitian
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeSlide2Accordion === 'tujuan' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeSlide2Accordion === 'tujuan' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -435,16 +515,16 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="flex flex-col gap-5 pt-5">
                                 {[
-                                  "Merancang arsitektur yang mengintegrasikan audit trail idempoten, unified ledger, rekonsiliasi, dan Server-Sent Events.",
-                                  "Membuktikan kemampuan LuminaFund menghasilkan log/CSV dari webhook, ledger, rekonsiliasi, audit trail, dan publikasi status.",
-                                  "Mengevaluasi kemampuan arsitektur dalam mengatasi duplicate processing, inkonsistensi data, keterlambatan status, dan audit trail tidak lengkap menggunakan metrik K1–K5."
+                                  "Merancang dan mengimplementasikan arsitektur engineered transparency pada testbed LuminaFund yang mengintegrasikan penanganan webhook idempoten, pencatatan status dan mutasi transaksi, rekonsiliasi teknis provider–internal, DonationTimelineEvent, dan Server-Sent Events.",
+                                  "Memverifikasi secara teknis kemampuan testbed menghasilkan artefak observabel berupa log, CSV, dan JSON yang dapat ditelusuri serta dihitung ulang.",
+                                  "Mengevaluasi hasil mitigasi risiko duplicate effect, ketidaksesuaian provider–internal, keterlambatan publikasi status, kesegaran telemetri SSE, dan ketidaklengkapan jejak transaksi menurut definisi operasional K1–K5 pada dataset yang diuji."
                                 ].map((text, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.1) }}
                                     className="flex gap-4 items-start"
                                   >
-                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white text-[#007BFF] border-2 border-[#007BFF] flex items-center justify-center font-extrabold text-lg shadow-[0_0_12px_rgba(0,123,255,0.2)] mt-1">
+                                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white text-[#0057FF] border-2 border-[#0057FF] flex items-center justify-center font-extrabold text-lg shadow-[0_0_12px_rgba(0,123,255,0.2)] mt-1">
                                       {idx + 1}
                                     </div>
                                     <p className="text-[1.45rem] lg:text-[1.75rem] leading-relaxed text-gray-800 font-medium text-justify">
@@ -460,7 +540,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                     </div>
 
                     {/* 3. Manfaat Penelitian */}
-                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-6 py-5 md:px-8 lg:px-10 lg:py-6 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -468,14 +548,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveSlide2Accordion(activeSlide2Accordion === 'manfaat' ? null : 'manfaat')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'manfaat' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeSlide2Accordion === 'manfaat' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <CheckCircle2 className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Manfaat Penelitian
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeSlide2Accordion === 'manfaat' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeSlide2Accordion === 'manfaat' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -489,19 +569,20 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="flex flex-col gap-5 pt-5">
                                 {[
-                                  { title: "Teoretis", desc: "Menghasilkan kerangka evaluasi transparansi teknis berbasis K1–K5." },
-                                  { title: "Implementatif", desc: "Menghasilkan testbed greenfield LuminaFund." },
-                                  { title: "Praktis", desc: "Menjadi acuan pengembangan platform donasi yang auditabel." },
-                                  { title: "Institusional", desc: "Mendukung tata kelola donasi pendidikan yang lebih transparan dan akuntabel." }
+                                  { title: "Artefak", desc: "Testbed LuminaFund sebagai contoh arsitektur donasi digital berbasis engineered transparency." },
+                                  { title: "Metodologis", desc: "Prosedur evaluasi skenario black-box dan bukti grey-box berbasis log, CSV, JSON, offline verifier, dan quality gate." },
+                                  { title: "Empiris", desc: "Pengukuran K1–K5 pada snapshot all-time sebanyak 11.027 rekaman." },
+                                  { title: "Praktis", desc: "Contoh awal instrumentasi dan pelaporan transaksi donasi digital yang mendukung auditability teknis." },
+                                  { title: "Konseptual", desc: "Pemetaan risiko teknis ke mekanisme arsitektur dan artefak bukti observabel." }
                                 ].map((item, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.1) }}
                                     className="flex gap-4 items-start"
                                   >
-                                    <div className="w-3 h-3 rounded-full bg-[#007BFF] mt-3.5 flex-shrink-0 shadow-[0_0_8px_rgba(0,123,255,0.4)]"></div>
+                                    <div className="w-3 h-3 rounded-full bg-[#0057FF] mt-3.5 flex-shrink-0 shadow-[0_0_8px_rgba(0,123,255,0.4)]"></div>
                                     <p className="text-[1.45rem] lg:text-[1.75rem] leading-relaxed text-gray-800 font-medium text-justify">
-                                      <span className="font-extrabold text-[#007BFF]">{item.title}:</span> {item.desc}
+                                      <span className="font-extrabold text-[#0057FF]">{item.title}:</span> {item.desc}
                                     </p>
                                   </motion.div>
                                 ))}
@@ -528,7 +609,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   <div className="flex flex-col gap-3 lg:gap-4 w-full">
                     
                     {/* 1. Konsep Utama */}
-                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -536,14 +617,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveAccordion(activeAccordion === 'konsep' ? null : 'konsep')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'konsep' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'konsep' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <BookOpen className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Konsep Utama
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeAccordion === 'konsep' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeAccordion === 'konsep' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -557,17 +638,17 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
                                 {[
-                                  { title: "Filantropi Digital", desc: "Penghimpunan donasi berbasis teknologi/crowdfunding. Transparansi pencatatan penting untuk menjaga kepercayaan.", ref: "(Penabulu Foundation Research Institute, 2024; Putera & Suzianti, 2023)" },
-                                  { title: "Engineered Transparency", desc: "Transparansi tidak hanya ditampilkan melalui dashboard, tetapi dibangun sejak awal ke dalam arsitektur sistem.", ref: "(Zieglmeier & Pretschner, 2021; Matheus et al., 2021)" }
+                                  { title: "Filantropi Digital", desc: "Donasi digital mempercepat penghimpunan dan penyaluran informasi transaksi, tetapi membutuhkan pencatatan yang konsisten, dapat diverifikasi, dan dapat ditelusuri.", ref: "(Penabulu Foundation Research Institute, 2024; Putera & Suzianti, 2023)" },
+                                  { title: "Engineered Transparency", desc: "Transparansi tidak hanya ditampilkan melalui dashboard, tetapi dirancang sejak awal ke dalam arsitektur sistem melalui mekanisme dan bukti teknis yang observabel.", ref: "(Zieni & Heckel, 2021; Dethier et al., 2024)" }
                                 ].map((item, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.05) }}
-                                    className="bg-white/60 border border-blue-100 p-5 rounded-3xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                                    className="bg-white/60 border border-blue-100 p-5 rounded-3xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
                                   >
-                                    <h4 className="font-bold text-[#007BFF] text-xl md:text-2xl leading-tight mb-2">{item.title}</h4>
-                                    <p className="text-[1.4rem] lg:text-[1.6rem] text-gray-700 leading-relaxed mb-3">{item.desc}</p>
-                                    <span className="inline-block text-xs md:text-sm font-bold text-blue-800 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full">{item.ref}</span>
+                                    <h4 className="font-bold text-[#0057FF] text-xl md:text-2xl leading-tight mb-2 text-center w-full">{item.title}</h4>
+                                    <p className="text-[1.4rem] lg:text-[1.6rem] text-gray-700 leading-relaxed mb-3 text-center">{item.desc}</p>
+                                    <span className="inline-block text-xs md:text-sm font-bold text-blue-800 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full mx-auto">{item.ref}</span>
                                   </motion.div>
                                 ))}
                               </div>
@@ -578,7 +659,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                     </div>
 
                     {/* 2. Teori Utama */}
-                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -586,14 +667,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveAccordion(activeAccordion === 'teori' ? null : 'teori')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'teori' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'teori' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <Target className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
-                              Teori Utama
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
+                              Landasan Metodologis
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeAccordion === 'teori' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeAccordion === 'teori' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -607,16 +688,35 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="grid grid-cols-1 md:grid-cols-1 gap-5 pt-2">
                                 {[
-                                  { title: "Design Science Research (DSR)", desc: "DSR digunakan untuk merancang, membangun, dan mengevaluasi artefak sistem secara empiris berdasarkan bukti teknis.", ref: "(Hevner et al., 2004; Peffers et al., 2007)" }
+                                  { 
+                                    title: "Design Science Research (DSR)",                                     
+                                    desc: "DSR merupakan pendekatan untuk merancang dan mengevaluasi artefak guna menyelesaikan masalah yang relevan. Pendekatan ini digunakan karena penelitian menghasilkan arsitektur engineered transparency dan testbed LuminaFund.", 
+                                    ref: "(Hevner et al., 2004; Peffers et al., 2007; Hevner & vom Brocke, 2023)" 
+                                  }
                                 ].map((item, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.05) }}
-                                    className="bg-white/60 border border-blue-100 p-5 rounded-3xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center"
+                                    className="bg-white/70 border border-blue-100 p-5 lg:p-6 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center backdrop-blur-md"
                                   >
-                                    <h4 className="font-bold text-[#007BFF] text-xl md:text-2xl leading-tight mb-2">{item.title}</h4>
-                                    <p className="text-[1.4rem] lg:text-[1.6rem] text-gray-700 leading-relaxed mb-3">{item.desc}</p>
-                                    <span className="inline-block text-xs md:text-sm font-bold text-blue-800 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full">{item.ref}</span>
+                                    <h4 className="font-bold text-[#0057FF] text-xl md:text-2xl leading-tight mb-2">{item.title}</h4>
+                                    <p className="text-[1.35rem] lg:text-[1.55rem] text-gray-700 leading-relaxed mb-2.5 text-center">{item.desc}</p>
+
+                                    {/* 3 Poin Ringkas DSR */}
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-3 w-full mb-6">
+                                      {[
+                                        { label: "ARTEFAK", detail: "Arsitektur pada testbed LuminaFund" },
+                                        { label: "RELEVANSI", detail: "Risiko transparansi transaksi donasi" },
+                                        { label: "EVALUASI", detail: "Pengukuran empiris K1–K5" }
+                                      ].map((pt, pIdx) => (
+                                        <div key={pIdx} className="bg-gradient-to-br from-white via-blue-50/80 to-blue-100/50 border-2 border-blue-200/90 p-3.5 md:p-4 rounded-3xl shadow-sm hover:shadow-md hover:scale-[1.01] transition-all duration-300 flex flex-col items-center text-center">
+                                           <span className="text-base md:text-lg lg:text-xl font-black text-[#0057FF] uppercase tracking-wider mb-1">{pt.label}</span>
+                                           <span className="text-base md:text-lg lg:text-xl font-bold text-gray-800 leading-snug">{pt.detail}</span>
+                                        </div>
+                                      ))}
+                                    </div>
+
+                                    <span className="inline-block text-xs md:text-sm italic font-semibold text-gray-600 bg-blue-50 border border-blue-200/80 px-3.5 py-1.5 rounded-full">{item.ref}</span>
                                   </motion.div>
                                 ))}
                               </div>
@@ -627,7 +727,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                     </div>
 
                     {/* 3. Komponen Arsitektur */}
-                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -635,14 +735,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveAccordion(activeAccordion === 'komponen' ? null : 'komponen')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'komponen' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'komponen' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <LayoutDashboard className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Komponen Arsitektur
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeAccordion === 'komponen' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeAccordion === 'komponen' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -656,20 +756,20 @@ export default function Hero({ printConfig, onPrintReq }) {
                             >
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
                                 {[
-                                  { title: "Audit Trail Idempoten", desc: "Mencatat jejak transaksi dan mencegah duplicate processing pada webhook/payment notification.", ref: "(NIST SP 800-92, 2006)" },
-                                  { title: "Unified Ledger Debit–Kredit", desc: "Single source of truth pencatatan mutasi donasi berbasis debit–kredit agar mudah direkonsiliasi dan diaudit.", ref: "(Romney & Steinbart, 2018; Ibañez et al., 2020)" },
-                                  { title: "Server-Sent Events (SSE)", desc: "Digunakan untuk mempublikasikan status transaksi secara real-time dari server ke client.", ref: "(WHATWG HTML Standard, Server-Sent Events)" }
+                                  { title: "Audit Trail Idempoten", desc: "WebhookEvent mencatat notifikasi dan mendukung deduplikasi agar webhook berulang atau replay tidak menghasilkan duplicate effect pada persisted event.", ref: "(NIST SP 800-92, 2006)" },
+                                  { title: "Ledger Operasional Transaksi Donasi", desc: "DonationLedger mencatat mutasi transaksi donasi melalui klasifikasi debit dan kredit. Komponen ini bukan double-entry accounting formal.", ref: "(Romney & Steinbart, 2018)" },
+                                  { title: "Timeline & SSE", desc: "DonationTimelineEvent mencatat publikasi status, sedangkan SseFreshnessLog mengukur kesegaran SSE.", ref: "(WHATWG HTML Standard)" }
                                 ].map((item, idx) => (
                                   <motion.div 
                                     key={idx}
                                     initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + (idx * 0.05) }}
-                                    className="bg-white/60 border border-blue-100 p-5 rounded-3xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                                    className="bg-white/60 border border-blue-100 p-5 rounded-3xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center text-center justify-between"
                                   >
-                                    <div>
-                                      <h4 className="font-bold text-[#007BFF] text-xl md:text-2xl leading-tight mb-2">{item.title}</h4>
-                                      <p className="text-[1.4rem] lg:text-[1.6rem] text-gray-700 leading-relaxed mb-3">{item.desc}</p>
+                                    <div className="flex flex-col items-center text-center w-full">
+                                      <h4 className="font-bold text-[#0057FF] text-xl md:text-2xl leading-tight mb-2 text-center w-full">{item.title}</h4>
+                                      <p className="text-[1.4rem] lg:text-[1.6rem] text-gray-700 leading-relaxed mb-3 text-center">{item.desc}</p>
                                     </div>
-                                    <span className="inline-block text-xs md:text-sm font-bold text-blue-800 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full mt-auto w-fit">{item.ref}</span>
+                                    <span className="inline-block text-xs md:text-sm font-bold text-blue-800 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full mt-auto mx-auto">{item.ref}</span>
                                   </motion.div>
                                 ))}
                               </div>
@@ -680,7 +780,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                     </div>
 
                     {/* 4. Studi Terdahulu (Bawah) */}
-                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#007BFF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
+                    <div className="px-4 py-3 lg:px-5 lg:py-4 rounded-3xl bg-gradient-to-br from-white/60 via-white/40 to-[#0057FF]/15 backdrop-blur-xl border border-white text-gray-700 shadow-[0_8px_30px_rgba(0,123,255,0.12)] relative group flex flex-col" style={{ WebkitBackfaceVisibility: 'hidden', transform: 'translateZ(0)' }}>
                       
                       <div className="relative z-10 flex flex-col">
                         <div 
@@ -688,14 +788,14 @@ export default function Hero({ printConfig, onPrintReq }) {
                           onClick={() => setActiveAccordion(activeAccordion === 'gap' ? null : 'gap')}
                         >
                           <div className="flex items-center gap-3">
-                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'gap' ? 'bg-[#007BFF] text-white' : 'bg-white text-[#007BFF] group-hover/header:bg-[#007BFF] group-hover/header:text-white'}`}>
+                            <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(0,123,255,0.3)] transition-colors duration-300 ${activeAccordion === 'gap' ? 'bg-[#0057FF] text-white' : 'bg-white text-[#0057FF] group-hover/header:bg-[#0057FF] group-hover/header:text-white'}`}>
                               <Microscope className="w-5 h-5" />
                             </div>
-                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#007BFF] leading-tight">
+                            <h3 className="text-[1.35rem] lg:text-[1.7rem] font-extrabold text-[#0057FF] leading-tight">
                               Studi Terdahulu
                             </h3>
                           </div>
-                          <ChevronDown className={`w-6 h-6 text-[#007BFF] transition-transform duration-300 ${activeAccordion === 'gap' ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-6 h-6 text-[#0057FF] transition-transform duration-300 ${activeAccordion === 'gap' ? 'rotate-180' : ''}`} />
                         </div>
                         
                         <AnimatePresence initial={false}>
@@ -710,20 +810,20 @@ export default function Hero({ printConfig, onPrintReq }) {
                                 <div className="flex flex-col gap-5 pt-2">
                                   <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex gap-4 items-start border-l-4 border-gray-400 pl-4">
                                     <p className="text-[1.35rem] lg:text-[1.65rem] text-gray-700 leading-relaxed font-medium text-justify">
-                                      Penelitian sebelumnya (Ghoorah et al., 2025; Hamidah et al., 2024; Rizky et al., 2025) umumnya membahas transparansi melalui survei persepsi, kepercayaan donatur, kualitas informasi situs, blockchain, atau audit logging secara terpisah.
+                                      Penelitian sebelumnya (Ghoorah et al., 2025; Hamidah et al., 2024; Rizky et al., 2025) umumnya membahas transparansi dan trust berbasis survei, keterbukaan informasi pada situs, blockchain untuk filantropi, atau audit logging dan observability secara umum.
                                     </p>
                                   </motion.div>
                                   <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="flex gap-4 items-start border-l-4 border-red-400 pl-4">
                                     <div className="flex flex-col gap-1">
                                       <span className="font-bold text-red-500 text-lg uppercase tracking-wider text-sm">Research Gap</span>
                                       <p className="text-[1.35rem] lg:text-[1.65rem] text-gray-800 leading-relaxed font-medium text-justify">
-                                        Belum ditemukan penelitian yang secara terpadu mengintegrasikan idempotensi webhook, unified ledger, rekonsiliasi provider–internal–ledger, publikasi SSE, dan evaluasi kuantitatif berbasis log/CSV dalam satu testbed transaksi donasi digital.
+                                        Dalam korpus yang ditelaah, belum terlihat evaluasi empiris yang secara terpadu menghubungkan webhook idempoten, pencatatan status dan mutasi melalui ledger operasional transaksi donasi, rekonsiliasi provider–internal, publikasi status, kesegaran SSE, dan metrik K1–K5 berbasis log/CSV/JSON dalam satu testbed donasi digital.
                                       </p>
                                     </div>
                                   </motion.div>
-                                  <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex gap-4 items-start border-l-4 border-[#007BFF] pl-4">
-                                    <p className="text-[1.35rem] lg:text-[1.65rem] text-[#007BFF] leading-relaxed font-bold text-justify">
-                                      Penelitian ini mengisi gap tersebut melalui arsitektur LuminaFund dan kerangka evaluasi K1–K5.
+                                  <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex gap-4 items-start border-l-4 border-[#0057FF] pl-4">
+                                    <p className="text-[1.35rem] lg:text-[1.65rem] text-[#0057FF] leading-relaxed font-bold text-justify">
+                                      LuminaFund mengisi gap tersebut melalui perancangan arsitektur dan evaluasi teknis K1–K5 pada snapshot testbed yang diuji.
                                     </p>
                                   </motion.div>
                                 </div>
@@ -759,7 +859,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="w-full h-full min-h-[70vh] flex flex-col -mt-8"
                 >
-                  <MetodePenelitian printConfig={printConfig} />
+                  <MetodePenelitian printConfig={printConfig} activeIdx={activeSlide5Idx} setActiveIdx={setActiveSlide5Idx} />
                 </motion.div>
               )}
 
@@ -772,7 +872,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="w-full h-full min-h-[70vh] flex flex-col -mt-8"
                 >
-                  <HasilPembahasan printConfig={printConfig} />
+                  <HasilPembahasan printConfig={printConfig} activeIdx={activeSlide6Idx} setActiveIdx={setActiveSlide6Idx} />
                 </motion.div>
               )}
 
@@ -798,7 +898,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="w-full h-full min-h-[70vh] flex flex-col -mt-8"
                 >
-                  <Pembahasan printConfig={printConfig} />
+                  <Pembahasan printConfig={printConfig} activePanel={activeSlide8Panel} setActivePanel={setActiveSlide8Panel} />
                 </motion.div>
               )}
 
@@ -811,7 +911,7 @@ export default function Hero({ printConfig, onPrintReq }) {
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="w-full h-full min-h-[70vh] flex flex-col -mt-8"
                 >
-                  <KesimpulanSaran printConfig={printConfig} />
+                  <KesimpulanSaran printConfig={printConfig} activePanel={activeSlide9Panel} setActivePanel={setActiveSlide9Panel} />
                 </motion.div>
               )}
 

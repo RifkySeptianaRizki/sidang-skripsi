@@ -51,7 +51,7 @@ const DockIcon = ({ icon: Icon, imgSrc, color, isActive, label, isClicked, anima
           transition={{ duration: animationStage === 1 ? 0.8 : 0.2, ease: "easeInOut" }}
           className="absolute z-[100] pointer-events-none drop-shadow-2xl"
         >
-          <MousePointer2 className="w-6 h-6 md:w-8 md:h-8 fill-[#007BFF] text-white stroke-[2px]" style={{ transform: 'translate(-20%, -20%)' }} />
+          <MousePointer2 className="w-6 h-6 md:w-8 md:h-8 fill-[#0057FF] text-white stroke-[2px]" style={{ transform: 'translate(-20%, -20%)' }} />
         </motion.div>
       )}
     </motion.div>
@@ -68,7 +68,7 @@ const PowerlinePrompt = () => (
     </div>
     
     {/* Project Block */}
-    <div className="bg-[#007BFF] h-full flex items-center px-4 md:px-5 text-white">
+    <div className="bg-[#0057FF] h-full flex items-center px-4 md:px-5 text-white">
       <svg className="w-3 h-3 md:w-3.5 md:h-3.5 mr-2 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
       </svg>
@@ -83,8 +83,7 @@ export default function TerimaKasih() {
   const [typedCommand, setTypedCommand] = useState("");
   const [showOutput, setShowOutput] = useState(false);
   const commands = [
-    'git commit -m "Lulus Sidang Skripsi, Bismillah S.Kom!"',
-    'git push origin dunia-kerja'
+    'presentation closed --await feedback'
   ];
 
   const asciiLines = [
@@ -106,7 +105,7 @@ export default function TerimaKasih() {
   const [typedAscii, setTypedAscii] = useState("");
   const [typedFinal, setTypedFinal] = useState("");
   const [showFinalPrompt, setShowFinalPrompt] = useState(false);
-  const finalText = "Mohon arahan dan masukannya dari Bapak/Ibu Dosen Penguji.";
+  const finalText = "Terima kasih. Saya mengharapkan arahan dan masukan Bapak/Ibu Dosen Penguji.";
 
   useEffect(() => {
     const t1 = setTimeout(() => setAnimationStage(1), 800);
@@ -236,7 +235,7 @@ export default function TerimaKasih() {
               <div className="relative w-full flex-1 flex flex-col min-h-0">
                 
                 {/* Single Layer Container */}
-                <div className="border-dashed border-2 border-[#007BFF]/70 rounded-xl flex flex-col w-full h-full relative p-6 md:p-10 justify-start overflow-hidden">
+                <div className="border-dashed border-2 border-[#0057FF]/70 rounded-xl flex flex-col w-full h-full relative p-6 md:p-10 justify-start overflow-hidden">
                 
                 {/* Initial Command Line Typing */}
                 <div className="flex flex-col text-left w-full text-[11px] sm:text-sm md:text-lg lg:text-xl font-mono whitespace-pre-wrap gap-2 md:gap-3">
@@ -257,7 +256,7 @@ export default function TerimaKasih() {
                       <motion.span 
                         animate={{ opacity: [0, 1, 0] }}
                         transition={{ repeat: Infinity, duration: 0.8 }}
-                        className="w-2.5 h-5 md:w-3 md:h-6 bg-[#007BFF] inline-block flex-shrink-0 ml-1"
+                        className="w-2.5 h-5 md:w-3 md:h-6 bg-[#0057FF] inline-block flex-shrink-0 ml-1"
                       />
                     )}
                   </div>
@@ -293,7 +292,7 @@ export default function TerimaKasih() {
                       transition={{ delay: 0.5 }}
                       className="w-full overflow-hidden flex justify-start"
                     >
-                      <pre className="text-[#007BFF] font-mono text-[11px] sm:text-[14px] md:text-[17px] lg:text-[20px] xl:text-[24px] leading-[1.05] font-bold text-left" style={{ textShadow: '1px 1px 0px rgba(0,0,0,0.1)' }}>
+                      <pre className="text-[#0057FF] font-mono text-[11px] sm:text-[14px] md:text-[17px] lg:text-[20px] xl:text-[24px] leading-[1.05] font-bold text-left" style={{ textShadow: '1px 1px 0px rgba(0,0,0,0.1)' }}>
 {typedAscii}
                       </pre>
                     </motion.div>
@@ -308,7 +307,7 @@ export default function TerimaKasih() {
                     <motion.span 
                       animate={{ opacity: [0, 1, 0] }}
                       transition={{ repeat: Infinity, duration: 1 }}
-                      className="w-3 h-6 md:w-4 md:h-8 bg-[#007BFF] inline-block flex-shrink-0 ml-1"
+                      className="w-3 h-6 md:w-4 md:h-8 bg-[#0057FF] inline-block flex-shrink-0 ml-1"
                     />
                   </div>
                 )}

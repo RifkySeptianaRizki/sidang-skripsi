@@ -21,7 +21,7 @@ export default function KerangkaBerpikir({ isSimpleMode }) {
     },
     {
       title: "Desain Artefak",
-      desc: "LuminaFund dirancang sebagai testbed greenfield dengan komponen audit trail idempoten, unified ledger double-entry, rekonsiliasi provider–internal–ledger, dan Server-Sent Events untuk membentuk rantai bukti transaksi donasi.",
+      desc: "LuminaFund dirancang sebagai testbed greenfield dengan komponen audit trail idempoten, ledger operasional transaksi donasi, rekonsiliasi provider–internal, dan Server-Sent Events untuk membentuk bukti transaksi donasi yang dapat ditelusuri.",
       icon: PenTool
     },
     {
@@ -111,7 +111,7 @@ export default function KerangkaBerpikir({ isSimpleMode }) {
     // Perancangan right
     { id: 'testbed', label: 'Testbed greenfield LuminaFund', x: 1550, y: 650, w: 260, h: 50, round: true },
     { id: 'audit_idem', label: 'Audit trail idempoten\n\n(mencegah transaksi ganda\npada webhook)', x: 1500, y: 800, w: 200, h: 90, round: true },
-    { id: 'unified_ledger', label: 'Unified Ledger Double-Entry\n\n(Single source of truth dan\ndasar rekonsiliasi)', x: 1750, y: 800, w: 200, h: 90, round: true },
+    { id: 'unified_ledger', label: 'Ledger Operasional Transaksi Donasi\n\n(Dasar pencatatan dan\nrekonsiliasi)', x: 1750, y: 800, w: 200, h: 90, round: true },
     { id: 'sse', label: 'Server-Sent Events (SSE)\n\n(Publikasi status secara real-\ntime)', x: 2000, y: 800, w: 200, h: 90, round: true },
 
     // Demonstrasi left
@@ -136,7 +136,7 @@ export default function KerangkaBerpikir({ isSimpleMode }) {
     // Evaluasi right
     { id: 'ev_log', label: 'Evaluasi log/CSV untuk\nmengukur K1-K5', x: 1500, y: 1450, w: 200, h: 60, round: true },
     { id: 'k1', label: '(K1 Reliabilitas Idempotensi)\nMenilai kemampuan sistem\nmencegah efek transaksi ganda', x: 1800, y: 1280, w: 240, h: 70, round: true },
-    { id: 'k2', label: '(K2 Akurasi Rekonsiliasi)\nMenilai kesesuaian data provider,\nstatus internal, dan ledger.', x: 2120, y: 1280, w: 240, h: 70, round: true },
+    { id: 'k2', label: '(K2 Akurasi Rekonsiliasi)\nMenilai kesesuaian data provider\ndan status internal pada ReconciliationResult.', x: 2120, y: 1280, w: 240, h: 70, round: true },
     { id: 'k3', label: '(K3 Kinerja Sinkronisasi Publikasi)\nMenilai keberhasilan dan latensi\npublikasi status.', x: 1800, y: 1620, w: 240, h: 70, round: true },
     { id: 'k4', label: '(K4 Kesegaran SSE)\nMenilai latensi pembaruan real-\ntime server ke client', x: 2120, y: 1620, w: 240, h: 70, round: true },
     { id: 'k5', label: '(K5 Cakupan Audit End-to-End)\nMenilai kelengkapan jejak audit dari\nwebhook hingga ledger dan publikasi\nstatus', x: 1960, y: 1790, w: 280, h: 80, round: true },
@@ -296,7 +296,7 @@ export default function KerangkaBerpikir({ isSimpleMode }) {
         <>
           <div 
             ref={containerRef}
-            className="flex-grow w-full relative overflow-hidden bg-white/40 backdrop-blur-sm border-2 border-dashed border-blue-200 rounded-3xl cursor-grab active:cursor-grabbing mt-14"
+            className="w-full h-[580px] min-h-[500px] relative overflow-hidden bg-white/50 backdrop-blur-sm border-2 border-dashed border-blue-200 rounded-3xl cursor-grab active:cursor-grabbing mt-4"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}

@@ -1,0 +1,627 @@
+{
+  "generatedAt": "2026-06-04T16:48:40.925Z",
+  "source": "api",
+  "status": "passed",
+  "overallStatus": "PASS",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Timestamp parseable",
+      "status": "PASS",
+      "measuredValue": {
+        "validRatio": 100,
+        "minTableValidRatio": 100,
+        "checked": 28114,
+        "valid": 28114,
+        "emptyTables": []
+      },
+      "threshold": ">= 99% parseable timestamp per table",
+      "details": {
+        "tableResults": [
+          {
+            "entity": "webhook_events",
+            "rows": 573,
+            "checked": 573,
+            "valid": 573,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "payment_transactions",
+            "rows": 459,
+            "checked": 1192,
+            "valid": 1192,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "payment_transaction_events",
+            "rows": 1131,
+            "checked": 1131,
+            "valid": 1131,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "donation_ledger",
+            "rows": 356,
+            "checked": 356,
+            "valid": 356,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "donation_timeline_events",
+            "rows": 356,
+            "checked": 712,
+            "valid": 712,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "reconciliation_results",
+            "rows": 153,
+            "checked": 153,
+            "valid": 153,
+            "validRatio": 100,
+            "missingRequired": 0
+          },
+          {
+            "entity": "sse_freshness_logs",
+            "rows": 7999,
+            "checked": 23997,
+            "valid": 23997,
+            "validRatio": 100,
+            "missingRequired": 0
+          }
+        ]
+      },
+      "evidence": [
+        "outputs/*.csv"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G2",
+      "name": "Scope sesuai metrik",
+      "status": "PASS",
+      "measuredValue": {
+        "BLACKBOX_SCOPE": "all",
+        "scopeMode": "all-time",
+        "from": null,
+        "to": null,
+        "orderPrefix": null,
+        "orderIdsCount": 0
+      },
+      "threshold": "BLACKBOX_SCOPE=all / scopeMode=all-time; K1=receivedAt, K2=checkedAt, K3=providerSuccessAt/timelinePublishedAt, K4=serverTs, K5=createdAt",
+      "details": {
+        "K1": "WebhookEvent.receivedAt",
+        "K2": "ReconciliationResult.checkedAt",
+        "K3": "DonationTimelineEvent.providerSuccessAt and timelinePublishedAt",
+        "K4": "SseFreshnessLog.serverTs",
+        "K5": "PaymentTransaction.createdAt"
+      },
+      "evidence": [
+        "outputs/verification-result.json",
+        "config/test-window.json",
+        "BLACKBOX_SCOPE environment"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G3",
+      "name": "Join key completeness",
+      "status": "PASS",
+      "measuredValue": {
+        "joinSuccessRatio": 99.78935924441123,
+        "checked": 14717,
+        "success": 14686,
+        "failures": 31
+      },
+      "threshold": ">= 95% join/key completeness",
+      "details": {
+        "requiredKeys": [
+          "orderId",
+          "transactionId",
+          "donationId",
+          "eventId"
+        ]
+      },
+      "evidence": [
+        "outputs/*.csv"
+      ],
+      "affectedRowsSample": [
+        {
+          "entity": "webhook_events",
+          "rowIndex": 155,
+          "orderId": "16807ab2-fdac-4b2b-9aa8-08c5c22d6c47",
+          "reason": "orderId_not_joined_to_payment_transactions"
+        },
+        {
+          "entity": "webhook_events",
+          "rowIndex": 158,
+          "orderId": "3306446c-b13b-47f4-9ea9-58073daff346",
+          "reason": "orderId_not_joined_to_payment_transactions"
+        },
+        {
+          "entity": "webhook_events",
+          "rowIndex": 181,
+          "orderId": "0083f011-c3bf-40c9-85ca-67fc8d57b09c",
+          "reason": "orderId_not_joined_to_payment_transactions"
+        },
+        {
+          "entity": "webhook_events",
+          "rowIndex": 182,
+          "orderId": "9700d6f0-6b82-4fc3-8769-adbe48bda4b4",
+          "reason": "orderId_not_joined_to_payment_transactions"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 71,
+          "orderId": "e1d53400-8b6f-486d-a6b6-5428a83f310c",
+          "reason": "orderId_not_joined"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 72,
+          "orderId": "b9b9b644-a18d-4f65-8a5d-cd448f59dc36",
+          "reason": "orderId_not_joined"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 73,
+          "orderId": "866b98ab-28b9-470c-87af-c2f943a5474e",
+          "reason": "orderId_not_joined"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 74,
+          "orderId": "35313e41-1566-42fc-92fb-c40ca97eb621",
+          "reason": "orderId_not_joined"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 75,
+          "orderId": "aee72c47-2cfd-409c-b3e1-d25c55296b34",
+          "reason": "orderId_not_joined"
+        },
+        {
+          "entity": "reconciliation_results",
+          "rowIndex": 76,
+          "orderId": "f3627529-9c1c-437d-a8f7-d4dfd36a758f",
+          "reason": "orderId_not_joined"
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "Constraint anomali WebhookEvent",
+      "status": "PASS",
+      "measuredValue": {
+        "duplicateKeyCount": 0
+      },
+      "threshold": "0 duplicate key for source+orderId+status",
+      "details": {
+        "key": [
+          "source",
+          "orderId",
+          "status"
+        ]
+      },
+      "evidence": [
+        "outputs/webhook_events.csv",
+        "prisma/schema.prisma"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G5",
+      "name": "Constraint anomali DonationLedger",
+      "status": "PASS",
+      "measuredValue": {
+        "duplicateLedgerKeyCount": 0
+      },
+      "threshold": "0 duplicate key for transactionId+type",
+      "details": {
+        "key": [
+          "transactionId",
+          "type"
+        ]
+      },
+      "evidence": [
+        "outputs/donation_ledger.csv",
+        "prisma/schema.prisma"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G6",
+      "name": "Kelengkapan ledger untuk transaksi sukses-like",
+      "status": "PASS",
+      "measuredValue": {
+        "completenessRatio": 100,
+        "totalSuccess": 356,
+        "missingLedger": 0
+      },
+      "threshold": "100% success-like transaction has DonationLedger",
+      "details": {
+        "successLikeStatuses": [
+          "PAID",
+          "SETTLEMENT",
+          "CAPTURED",
+          "SUCCESS"
+        ]
+      },
+      "evidence": [
+        "outputs/payment_transactions.csv",
+        "outputs/donation_ledger.csv"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G7",
+      "name": "Kelengkapan DonationTimelineEvent",
+      "status": "PASS",
+      "measuredValue": {
+        "completenessRatio": 100,
+        "totalSuccess": 356,
+        "missingTimelinePublication": 0
+      },
+      "threshold": "100% success-like transaction has DonationTimelineEvent.timelinePublishedAt",
+      "details": {
+        "successLikeStatuses": [
+          "PAID",
+          "SETTLEMENT",
+          "CAPTURED",
+          "SUCCESS"
+        ]
+      },
+      "evidence": [
+        "outputs/payment_transactions.csv",
+        "outputs/donation_timeline_events.csv"
+      ],
+      "affectedRowsSample": []
+    },
+    {
+      "id": "G8",
+      "name": "Valid Provider Sample K2",
+      "status": "PASS",
+      "measuredValue": {
+        "finalValue": 99.23076923076923,
+        "rawValue": 84.31372549019608,
+        "validProviderSample": 130,
+        "providerNotFound": 23,
+        "excludedFromFinalSample": 23,
+        "allSample": 153,
+        "allMatch": 129,
+        "allError": 23,
+        "nError": 0,
+        "bab4Eligible": true,
+        "insufficientReason": null,
+        "s4Mode": "real_midtrans_sandbox"
+      },
+      "threshold": "validProviderSample > 0; K2 final >= 98; nError provider-valid = 0; bab4Eligible = true",
+      "details": {
+        "diagnosticPolicy": "providerNotFound tetap dilaporkan sebagai diagnostic dan dikeluarkan dari denominator K2 final."
+      },
+      "evidence": [
+        "outputs/reconciliation_results.csv",
+        "outputs/s4-reconciliation-result.json",
+        "outputs/api-metrics.json",
+        "outputs/csv-metrics.json"
+      ],
+      "affectedRowsSample": []
+    }
+  ],
+  "metricChecks": [
+    {
+      "name": "K1 Idempotensi",
+      "status": "PASS",
+      "measuredValue": 100,
+      "threshold": ">= 99",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K1 N_bad ideal",
+      "status": "PASS",
+      "measuredValue": 0,
+      "threshold": "== 0",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K2 Rekonsiliasi Final",
+      "status": "PASS",
+      "measuredValue": 99.23076923076923,
+      "threshold": ">= 98",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K3 convTimeline",
+      "status": "PASS",
+      "measuredValue": 1,
+      "threshold": ">= 0.95",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K3 median deltaT",
+      "status": "PASS",
+      "measuredValue": 168.5,
+      "threshold": "<= 500",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K3 p95 deltaT",
+      "status": "PASS",
+      "measuredValue": 512.5,
+      "threshold": "<= 3000",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K4 median SSE",
+      "status": "PASS",
+      "measuredValue": 32,
+      "threshold": "<= 50",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K4 p95 SSE",
+      "status": "PASS",
+      "measuredValue": 48,
+      "threshold": "<= 100",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K4 p99 SSE",
+      "status": "PASS",
+      "measuredValue": 49,
+      "threshold": "<= 250",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K4 sampleSize",
+      "status": "PASS",
+      "measuredValue": 5000,
+      "threshold": ">= 100",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K5 coverageAll",
+      "status": "PASS",
+      "measuredValue": 100,
+      "threshold": ">= 95",
+      "reason": null,
+      "metricStatus": "passed"
+    },
+    {
+      "name": "K5 coverageSuccess",
+      "status": "PASS",
+      "measuredValue": 100,
+      "threshold": ">= 99",
+      "reason": null,
+      "metricStatus": "passed"
+    }
+  ],
+  "checks": [
+    {
+      "gate": "G1 Timestamp parseable",
+      "status": "pass",
+      "value": {
+        "validRatio": 100,
+        "minTableValidRatio": 100,
+        "checked": 28114,
+        "valid": 28114,
+        "emptyTables": []
+      },
+      "threshold": ">= 99% parseable timestamp per table"
+    },
+    {
+      "gate": "G2 Scope sesuai metrik",
+      "status": "pass",
+      "value": {
+        "BLACKBOX_SCOPE": "all",
+        "scopeMode": "all-time",
+        "from": null,
+        "to": null,
+        "orderPrefix": null,
+        "orderIdsCount": 0
+      },
+      "threshold": "BLACKBOX_SCOPE=all / scopeMode=all-time; K1=receivedAt, K2=checkedAt, K3=providerSuccessAt/timelinePublishedAt, K4=serverTs, K5=createdAt"
+    },
+    {
+      "gate": "G3 Join key completeness",
+      "status": "pass",
+      "value": {
+        "joinSuccessRatio": 99.78935924441123,
+        "checked": 14717,
+        "success": 14686,
+        "failures": 31
+      },
+      "threshold": ">= 95% join/key completeness"
+    },
+    {
+      "gate": "G4 Constraint anomali WebhookEvent",
+      "status": "pass",
+      "value": {
+        "duplicateKeyCount": 0
+      },
+      "threshold": "0 duplicate key for source+orderId+status"
+    },
+    {
+      "gate": "G5 Constraint anomali DonationLedger",
+      "status": "pass",
+      "value": {
+        "duplicateLedgerKeyCount": 0
+      },
+      "threshold": "0 duplicate key for transactionId+type"
+    },
+    {
+      "gate": "G6 Kelengkapan ledger untuk transaksi sukses-like",
+      "status": "pass",
+      "value": {
+        "completenessRatio": 100,
+        "totalSuccess": 356,
+        "missingLedger": 0
+      },
+      "threshold": "100% success-like transaction has DonationLedger"
+    },
+    {
+      "gate": "G7 Kelengkapan DonationTimelineEvent",
+      "status": "pass",
+      "value": {
+        "completenessRatio": 100,
+        "totalSuccess": 356,
+        "missingTimelinePublication": 0
+      },
+      "threshold": "100% success-like transaction has DonationTimelineEvent.timelinePublishedAt"
+    },
+    {
+      "gate": "G8 Valid Provider Sample K2",
+      "status": "pass",
+      "value": {
+        "finalValue": 99.23076923076923,
+        "rawValue": 84.31372549019608,
+        "validProviderSample": 130,
+        "providerNotFound": 23,
+        "excludedFromFinalSample": 23,
+        "allSample": 153,
+        "allMatch": 129,
+        "allError": 23,
+        "nError": 0,
+        "bab4Eligible": true,
+        "insufficientReason": null,
+        "s4Mode": "real_midtrans_sandbox"
+      },
+      "threshold": "validProviderSample > 0; K2 final >= 98; nError provider-valid = 0; bab4Eligible = true"
+    },
+    {
+      "gate": "K1 Idempotensi",
+      "status": "pass",
+      "value": 100,
+      "threshold": ">= 99",
+      "reason": null
+    },
+    {
+      "gate": "K1 N_bad ideal",
+      "status": "pass",
+      "value": 0,
+      "threshold": "== 0",
+      "reason": null
+    },
+    {
+      "gate": "K2 Rekonsiliasi Final",
+      "status": "pass",
+      "value": 99.23076923076923,
+      "threshold": ">= 98",
+      "reason": null
+    },
+    {
+      "gate": "K3 convTimeline",
+      "status": "pass",
+      "value": 1,
+      "threshold": ">= 0.95",
+      "reason": null
+    },
+    {
+      "gate": "K3 median deltaT",
+      "status": "pass",
+      "value": 168.5,
+      "threshold": "<= 500",
+      "reason": null
+    },
+    {
+      "gate": "K3 p95 deltaT",
+      "status": "pass",
+      "value": 512.5,
+      "threshold": "<= 3000",
+      "reason": null
+    },
+    {
+      "gate": "K4 median SSE",
+      "status": "pass",
+      "value": 32,
+      "threshold": "<= 50",
+      "reason": null
+    },
+    {
+      "gate": "K4 p95 SSE",
+      "status": "pass",
+      "value": 48,
+      "threshold": "<= 100",
+      "reason": null
+    },
+    {
+      "gate": "K4 p99 SSE",
+      "status": "pass",
+      "value": 49,
+      "threshold": "<= 250",
+      "reason": null
+    },
+    {
+      "gate": "K4 sampleSize",
+      "status": "pass",
+      "value": 5000,
+      "threshold": ">= 100",
+      "reason": null
+    },
+    {
+      "gate": "K5 coverageAll",
+      "status": "pass",
+      "value": 100,
+      "threshold": ">= 95",
+      "reason": null
+    },
+    {
+      "gate": "K5 coverageSuccess",
+      "status": "pass",
+      "value": 100,
+      "threshold": ">= 99",
+      "reason": null
+    }
+  ],
+  "k4MeasurementMode": "simulated_telemetry",
+  "scenarioReadiness": {
+    "allPassed": true,
+    "rows": [
+      {
+        "scenarioId": "S1",
+        "status": "passed",
+        "outputFile": "outputs/s1-result.json"
+      },
+      {
+        "scenarioId": "S2",
+        "status": "passed",
+        "outputFile": "outputs/s2-result.json"
+      },
+      {
+        "scenarioId": "S3",
+        "status": "passed",
+        "outputFile": "outputs/s3-result.json"
+      },
+      {
+        "scenarioId": "S4",
+        "status": "passed",
+        "outputFile": "outputs/s4-reconciliation-result.json"
+      },
+      {
+        "scenarioId": "S5",
+        "status": "passed",
+        "outputFile": "outputs/s5-result.json"
+      },
+      {
+        "scenarioId": "S6",
+        "status": "passed",
+        "outputFile": "outputs/s6-result.json"
+      }
+    ]
+  }
+}

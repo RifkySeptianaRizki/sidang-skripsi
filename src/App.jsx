@@ -12,7 +12,6 @@ const PRINT_SEQUENCE = [
   { slide: 3, activeAccordion: 'teori' },
   { slide: 3, activeAccordion: 'komponen' },
   { slide: 3, activeAccordion: 'gap' },
-  { slide: 4 },
   { slide: 5, activeIdx: 0 },
   { slide: 5, activeIdx: 1 },
   { slide: 5, activeIdx: 2 },
@@ -39,7 +38,7 @@ export default function App() {
   if (isPrinting) {
     return (
       <MotionConfig transition={{ duration: 0 }}>
-        <div className="flex flex-col bg-blue-100">
+        <div className="flex flex-col bg-[#F8F7F4]">
           {PRINT_SEQUENCE.map((config, i) => (
             <div
               key={i}

@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-06-04T16:48:01.141Z",
+  "scenario": "S2",
+  "testMode": "local_injection",
+  "orderId": "BLKBOX-20260604-164751-S2-1780591677410",
+  "parallelCount": 5,
+  "response2xx": 5,
+  "response500": 0,
+  "econnrefused": 0,
+  "backendCrash": false,
+  "healthAfter": {
+    "ok": true,
+    "service": "fundraising-backend",
+    "timestamp": "2026-06-04T16:47:58.126Z",
+    "database": "connected",
+    "data": {
+      "status": "healthy"
+    }
+  },
+  "responses": [
+    {
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "source": "legacy",
+        "result": {
+          "ok": true,
+          "ignored": true,
+          "reason": "replay"
+        }
+      },
+      "errorClass": null
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "source": "legacy",
+        "result": {
+          "ok": true,
+          "ignored": true,
+          "reason": "replay"
+        }
+      },
+      "errorClass": null
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "source": "legacy",
+        "result": {
+          "ok": true,
+          "ignored": true,
+          "reason": "replay"
+        }
+      },
+      "errorClass": null
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "source": "legacy",
+        "result": {
+          "ok": true,
+          "ignored": true,
+          "reason": "replay"
+        }
+      },
+      "errorClass": null
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "data": {
+        "ok": true,
+        "source": "legacy",
+        "result": {
+          "id": "740099bc-3f32-44c3-90d7-fd7864738b06",
+          "orderId": "BLKBOX-20260604-164751-S2-1780591677410",
+          "donationId": "526ac600-51b8-4f15-9462-d369dc3fff7b",
+          "provider": "midtrans",
+          "providerPaymentId": null,
+          "paymentMethod": "Virtual Account",
+          "amount": 100000,
+          "status": "SETTLEMENT",
+          "rawProviderStatus": "SETTLEMENT",
+          "failureCode": null,
+          "statusMessage": "Pembayaran berhasil",
+          "metadata": {
+            "runId": "BLKBOX-20260604-164751",
+            "order_id": "BLKBOX-20260604-164751-S2-1780591677410",
+            "testMode": "local_injection",
+            "dataLabel": "DATA_UJI_BLACKBOX",
+            "fraud_status": "accept",
+            "gross_amount": 100000,
+            "payment_type": "bank_transfer",
+            "transaction_id": "test-tx-124",
+            "blackboxScenario": "S2",
+            "transaction_time": "2026-06-04 16:47:57",
+            "transaction_status": "settlement"
+          },
+          "receivedAt": "2026-06-04T16:47:57.711Z",
+          "canceledAt": null,
+          "cancelReason": null,
+          "finalizedAt": "2026-06-04T16:47:57.711Z",
+          "processingDurationMs": 235,
+          "createdAt": "2026-06-04T16:47:57.476Z",
+          "updatedAt": "2026-06-04T16:47:57.714Z",
+          "donation": {
+            "id": "526ac600-51b8-4f15-9462-d369dc3fff7b",
+            "orderId": "BLKBOX-20260604-164751-S2-1780591677410",
+            "campaignId": null,
+            "userId": null,
+            "type": "UMUM",
+            "donorName": "DATA UJI S2",
+            "donorEmail": "blackbox-s2@example.test",
+            "donorNote": "Data uji black-box untuk evaluasi Bab IV, bukan transaksi riil.",
+            "isAnonymous": false,
+            "amount": 100000,
+            "status": "PENDING",
+            "paymentInfo": null,
+            "createdAt": "2026-06-04T16:47:57.463Z",
+            "updatedAt": "2026-06-04T16:47:57.483Z",
+            "referrerId": null,
+            "referralCode": null,
+            "paymentTransactionId": "740099bc-3f32-44c3-90d7-fd7864738b06",
+            "campaign": null,
+            "user": null
+          }
+        }
+      },
+      "errorClass": null
+    }
+  ],
+  "consistency": {
+    "transactionFound": true,
+    "transactionId": "740099bc-3f32-44c3-90d7-fd7864738b06",
+    "status": "SETTLEMENT",
+    "latestStatus": "SETTLEMENT",
+    "statusConsistent": true,
+    "ledgerRows": 1,
+    "duplicateLedgerTypes": [],
+    "ledgerBalanced": true
+  },
+  "k1": {
+    "metric": "K1",
+    "name": "Reliabilitas Idempotensi",
+    "value": 100,
+    "nTotal": 1,
+    "nBad": 0,
+    "nReplay": 1,
+    "duplicatesFlagged": 1,
+    "flaggedRatio": 100,
+    "threshold": {
+      "value": 99,
+      "idealNBad": 0
+    },
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": [
+        "BLKBOX-20260604-164751-S2-1780591677410"
+      ]
+    },
+    "N_total": 1,
+    "N_bad": 0,
+    "N_replay": 1
+  },
+  "k5": {
+    "metric": "K5",
+    "name": "Cakupan Audit End-to-End",
+    "value": 100,
+    "nTx": 1,
+    "nCompleteAll": 1,
+    "nSuccess": 1,
+    "nCompleteSuccess": 1,
+    "n": 1,
+    "completeCount": 1,
+    "successTotal": 1,
+    "completeSuccessCount": 1,
+    "coverageAll": 100,
+    "coverageSuccess": 100,
+    "breakdown": {
+      "missingWebhook": 0,
+      "statusInconsistent": 0,
+      "ledgerUnbalanced": 0,
+      "missingTimelinePublication": 0
+    },
+    "anomalies": [],
+    "threshold": {
+      "coverageAll": 95,
+      "coverageAllMin": 95,
+      "coverageSuccess": 99,
+      "coverageSuccessMin": 99,
+      "minTransactionsForFinalCoverage": 50
+    },
+    "sampleEligible": false,
+    "sampleStatus": "insufficient_sample_for_final_coverage",
+    "interpretationNote": "Coverage dapat dilaporkan sebagai hasil uji skenario, tetapi belum cukup untuk kesimpulan final populasi karena N_tx < 50.",
+    "passed": true,
+    "status": "passed",
+    "window": {
+      "from": null,
+      "to": null,
+      "orderPrefix": null,
+      "orderIds": [
+        "BLKBOX-20260604-164751-S2-1780591677410"
+      ]
+    }
+  },
+  "status": "passed",
+  "scenarioId": "S2",
+  "scenarioName": "Webhook Parallel/Race",
+  "startedAt": "2026-06-04T16:47:57.202Z",
+  "finishedAt": "2026-06-04T16:48:01.139Z",
+  "durationMs": 3937,
+  "relatedMetrics": [
+    "K1",
+    "K5"
+  ],
+  "outputFile": "outputs/s2-result.json",
+  "evidenceFiles": [
+    "outputs/s2-result.json",
+    "outputs/latest-run-manifest.json"
+  ],
+  "summary": "orderIds=1; response2xx=5",
+  "error": null,
+  "orderIds": [
+    "BLKBOX-20260604-164751-S2-1780591677410"
+  ],
+  "transactionIds": [],
+  "eventIds": [],
+  "mode": "local_injection",
+  "measurementMode": null
+}

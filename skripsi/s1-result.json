@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-06-04T16:47:55.773Z",
+  "scenarioId": "S1",
+  "scenarioName": "Webhook Duplicate/Replay",
+  "status": "passed",
+  "startedAt": "2026-06-04T16:47:52.346Z",
+  "finishedAt": "2026-06-04T16:47:55.770Z",
+  "durationMs": 3424,
+  "relatedMetrics": [
+    "K1",
+    "K5"
+  ],
+  "outputFile": "outputs/s1-result.json",
+  "evidenceFiles": [
+    "outputs/s1-result.json",
+    "outputs/latest-run-manifest.json"
+  ],
+  "summary": "orderIds=1",
+  "error": null,
+  "orderIds": [
+    "BLKBOX-20260604-164751-S1-1780591672482"
+  ],
+  "transactionIds": [],
+  "eventIds": [],
+  "mode": "local_injection",
+  "measurementMode": null
+}

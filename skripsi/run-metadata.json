@@ -1,0 +1,419 @@
+{
+  "runId": "BLKBOX-20260604-164751",
+  "from": "2026-06-04T16:47:50.390Z",
+  "to": "2026-06-04T16:48:19.269Z",
+  "orderPrefix": "BLKBOX-20260604-164751",
+  "manifest": {
+    "runId": "BLKBOX-20260604-164751",
+    "orderPrefix": "BLKBOX-20260604-164751",
+    "startedAt": "2026-06-04T16:47:50.390Z",
+    "finishedAt": "2026-06-04T16:48:19.269Z",
+    "scenarios": {
+      "S1": {
+        "scenarioId": "S1",
+        "scenarioName": "Webhook Duplicate/Replay",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:47:52.346Z",
+        "finishedAt": "2026-06-04T16:47:55.770Z",
+        "durationMs": 3424,
+        "mode": "local_injection",
+        "relatedMetrics": [
+          "K1",
+          "K5"
+        ],
+        "outputFile": "outputs/s1-result.json",
+        "evidenceFiles": [
+          "outputs/s1-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": "orderIds=1",
+        "error": null,
+        "orderIds": [
+          "BLKBOX-20260604-164751-S1-1780591672482"
+        ],
+        "eventIds": [],
+        "transactionIds": [],
+        "k1": {
+          "metric": "K1",
+          "name": "Reliabilitas Idempotensi",
+          "value": 100,
+          "nTotal": 1,
+          "nBad": 0,
+          "nReplay": 1,
+          "duplicatesFlagged": 1,
+          "flaggedRatio": 100,
+          "threshold": {
+            "value": 99,
+            "idealNBad": 0
+          },
+          "passed": true,
+          "status": "passed",
+          "window": {
+            "from": null,
+            "to": null,
+            "orderPrefix": null,
+            "orderIds": [
+              "BLKBOX-20260604-164751-S1-1780591672482"
+            ]
+          },
+          "N_total": 1,
+          "N_bad": 0,
+          "N_replay": 1
+        }
+      },
+      "S2": {
+        "scenarioId": "S2",
+        "scenarioName": "Webhook Parallel/Race",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:47:57.202Z",
+        "finishedAt": "2026-06-04T16:48:01.139Z",
+        "durationMs": 3937,
+        "mode": "local_injection",
+        "relatedMetrics": [
+          "K1",
+          "K5"
+        ],
+        "outputFile": "outputs/s2-result.json",
+        "evidenceFiles": [
+          "outputs/s2-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": "orderIds=1; response2xx=5",
+        "error": null,
+        "orderIds": [
+          "BLKBOX-20260604-164751-S2-1780591677410"
+        ],
+        "eventIds": [],
+        "transactionIds": [],
+        "response2xx": 5,
+        "response500": 0,
+        "econnrefused": 0,
+        "backendCrash": false
+      },
+      "S3": {
+        "scenarioId": "S3",
+        "scenarioName": "Out-of-Order Event",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:48:03.100Z",
+        "finishedAt": "2026-06-04T16:48:07.188Z",
+        "durationMs": 4088,
+        "mode": "local_injection",
+        "relatedMetrics": [
+          "K1",
+          "K5"
+        ],
+        "outputFile": "outputs/s3-result.json",
+        "evidenceFiles": [
+          "outputs/s3-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": "orderIds=1",
+        "error": null,
+        "orderIds": [
+          "BLKBOX-20260604-164751-S3-1780591683247"
+        ],
+        "eventIds": [],
+        "transactionIds": [],
+        "k5": {
+          "metric": "K5",
+          "name": "Cakupan Audit End-to-End",
+          "value": 100,
+          "nTx": 1,
+          "nCompleteAll": 1,
+          "nSuccess": 1,
+          "nCompleteSuccess": 1,
+          "n": 1,
+          "completeCount": 1,
+          "successTotal": 1,
+          "completeSuccessCount": 1,
+          "coverageAll": 100,
+          "coverageSuccess": 100,
+          "breakdown": {
+            "missingWebhook": 0,
+            "statusInconsistent": 0,
+            "ledgerUnbalanced": 0,
+            "missingTimelinePublication": 0
+          },
+          "anomalies": [],
+          "threshold": {
+            "coverageAll": 95,
+            "coverageAllMin": 95,
+            "coverageSuccess": 99,
+            "coverageSuccessMin": 99,
+            "minTransactionsForFinalCoverage": 50
+          },
+          "sampleEligible": false,
+          "sampleStatus": "insufficient_sample_for_final_coverage",
+          "interpretationNote": "Coverage dapat dilaporkan sebagai hasil uji skenario, tetapi belum cukup untuk kesimpulan final populasi karena N_tx < 50.",
+          "passed": true,
+          "status": "passed",
+          "window": {
+            "from": null,
+            "to": null,
+            "orderPrefix": null,
+            "orderIds": [
+              "BLKBOX-20260604-164751-S3-1780591683247"
+            ]
+          }
+        }
+      },
+      "S4": {
+        "scenarioId": "S4",
+        "scenarioName": "Provider Reconciliation",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:48:09.468Z",
+        "finishedAt": "2026-06-04T16:48:12.451Z",
+        "durationMs": 2983,
+        "mode": "real_midtrans_sandbox",
+        "relatedMetrics": [
+          "K2",
+          "K5"
+        ],
+        "outputFile": "outputs/s4-reconciliation-result.json",
+        "evidenceFiles": [
+          "outputs/s4-reconciliation-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": "orderIds=1; providerKnownCount=1",
+        "error": null,
+        "orderIds": [
+          "3c95e2ca-d4c6-4a6c-a36d-4073bc04fe50"
+        ],
+        "eventIds": [],
+        "transactionIds": [],
+        "requestedCount": 1,
+        "providerKnown": true,
+        "providerKnownCount": 1,
+        "providerLookupStatus": "found",
+        "bab4Eligible": true,
+        "eligibleForK2Final": true,
+        "eligibleForK2FinalCount": 1,
+        "processedCount": 1
+      },
+      "S5": {
+        "scenarioId": "S5",
+        "scenarioName": "Timeline Publication and SSE Freshness",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:48:13.337Z",
+        "finishedAt": "2026-06-04T16:48:16.162Z",
+        "durationMs": 2825,
+        "mode": "timeline_and_simulated_sse_telemetry",
+        "relatedMetrics": [
+          "K3",
+          "K4"
+        ],
+        "outputFile": "outputs/s5-result.json",
+        "evidenceFiles": [
+          "outputs/s5-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": "K4 measured with simulated telemetry rows labelled DATA_UJI_BLACKBOX/source=test_client; not claimed as real user experience measurement.",
+        "error": null,
+        "orderIds": [
+          "BLKBOX-20260604-164751-S5-1780591693449"
+        ],
+        "eventIds": [
+          "BLKBOX-20260604-164751-S5-event-0",
+          "BLKBOX-20260604-164751-S5-event-1",
+          "BLKBOX-20260604-164751-S5-event-2",
+          "BLKBOX-20260604-164751-S5-event-3",
+          "BLKBOX-20260604-164751-S5-event-4",
+          "BLKBOX-20260604-164751-S5-event-5",
+          "BLKBOX-20260604-164751-S5-event-6",
+          "BLKBOX-20260604-164751-S5-event-7",
+          "BLKBOX-20260604-164751-S5-event-8",
+          "BLKBOX-20260604-164751-S5-event-9",
+          "BLKBOX-20260604-164751-S5-event-10",
+          "BLKBOX-20260604-164751-S5-event-11",
+          "BLKBOX-20260604-164751-S5-event-12",
+          "BLKBOX-20260604-164751-S5-event-13",
+          "BLKBOX-20260604-164751-S5-event-14",
+          "BLKBOX-20260604-164751-S5-event-15",
+          "BLKBOX-20260604-164751-S5-event-16",
+          "BLKBOX-20260604-164751-S5-event-17",
+          "BLKBOX-20260604-164751-S5-event-18",
+          "BLKBOX-20260604-164751-S5-event-19",
+          "BLKBOX-20260604-164751-S5-event-20",
+          "BLKBOX-20260604-164751-S5-event-21",
+          "BLKBOX-20260604-164751-S5-event-22",
+          "BLKBOX-20260604-164751-S5-event-23",
+          "BLKBOX-20260604-164751-S5-event-24",
+          "BLKBOX-20260604-164751-S5-event-25",
+          "BLKBOX-20260604-164751-S5-event-26",
+          "BLKBOX-20260604-164751-S5-event-27",
+          "BLKBOX-20260604-164751-S5-event-28",
+          "BLKBOX-20260604-164751-S5-event-29",
+          "BLKBOX-20260604-164751-S5-event-30",
+          "BLKBOX-20260604-164751-S5-event-31",
+          "BLKBOX-20260604-164751-S5-event-32",
+          "BLKBOX-20260604-164751-S5-event-33",
+          "BLKBOX-20260604-164751-S5-event-34",
+          "BLKBOX-20260604-164751-S5-event-35",
+          "BLKBOX-20260604-164751-S5-event-36",
+          "BLKBOX-20260604-164751-S5-event-37",
+          "BLKBOX-20260604-164751-S5-event-38",
+          "BLKBOX-20260604-164751-S5-event-39",
+          "BLKBOX-20260604-164751-S5-event-40",
+          "BLKBOX-20260604-164751-S5-event-41",
+          "BLKBOX-20260604-164751-S5-event-42",
+          "BLKBOX-20260604-164751-S5-event-43",
+          "BLKBOX-20260604-164751-S5-event-44",
+          "BLKBOX-20260604-164751-S5-event-45",
+          "BLKBOX-20260604-164751-S5-event-46",
+          "BLKBOX-20260604-164751-S5-event-47",
+          "BLKBOX-20260604-164751-S5-event-48",
+          "BLKBOX-20260604-164751-S5-event-49",
+          "BLKBOX-20260604-164751-S5-event-50",
+          "BLKBOX-20260604-164751-S5-event-51",
+          "BLKBOX-20260604-164751-S5-event-52",
+          "BLKBOX-20260604-164751-S5-event-53",
+          "BLKBOX-20260604-164751-S5-event-54",
+          "BLKBOX-20260604-164751-S5-event-55",
+          "BLKBOX-20260604-164751-S5-event-56",
+          "BLKBOX-20260604-164751-S5-event-57",
+          "BLKBOX-20260604-164751-S5-event-58",
+          "BLKBOX-20260604-164751-S5-event-59",
+          "BLKBOX-20260604-164751-S5-event-60",
+          "BLKBOX-20260604-164751-S5-event-61",
+          "BLKBOX-20260604-164751-S5-event-62",
+          "BLKBOX-20260604-164751-S5-event-63",
+          "BLKBOX-20260604-164751-S5-event-64",
+          "BLKBOX-20260604-164751-S5-event-65",
+          "BLKBOX-20260604-164751-S5-event-66",
+          "BLKBOX-20260604-164751-S5-event-67",
+          "BLKBOX-20260604-164751-S5-event-68",
+          "BLKBOX-20260604-164751-S5-event-69",
+          "BLKBOX-20260604-164751-S5-event-70",
+          "BLKBOX-20260604-164751-S5-event-71",
+          "BLKBOX-20260604-164751-S5-event-72",
+          "BLKBOX-20260604-164751-S5-event-73",
+          "BLKBOX-20260604-164751-S5-event-74",
+          "BLKBOX-20260604-164751-S5-event-75",
+          "BLKBOX-20260604-164751-S5-event-76",
+          "BLKBOX-20260604-164751-S5-event-77",
+          "BLKBOX-20260604-164751-S5-event-78",
+          "BLKBOX-20260604-164751-S5-event-79",
+          "BLKBOX-20260604-164751-S5-event-80",
+          "BLKBOX-20260604-164751-S5-event-81",
+          "BLKBOX-20260604-164751-S5-event-82",
+          "BLKBOX-20260604-164751-S5-event-83",
+          "BLKBOX-20260604-164751-S5-event-84",
+          "BLKBOX-20260604-164751-S5-event-85",
+          "BLKBOX-20260604-164751-S5-event-86",
+          "BLKBOX-20260604-164751-S5-event-87",
+          "BLKBOX-20260604-164751-S5-event-88",
+          "BLKBOX-20260604-164751-S5-event-89",
+          "BLKBOX-20260604-164751-S5-event-90",
+          "BLKBOX-20260604-164751-S5-event-91",
+          "BLKBOX-20260604-164751-S5-event-92",
+          "BLKBOX-20260604-164751-S5-event-93",
+          "BLKBOX-20260604-164751-S5-event-94",
+          "BLKBOX-20260604-164751-S5-event-95",
+          "BLKBOX-20260604-164751-S5-event-96",
+          "BLKBOX-20260604-164751-S5-event-97",
+          "BLKBOX-20260604-164751-S5-event-98",
+          "BLKBOX-20260604-164751-S5-event-99"
+        ],
+        "transactionIds": [],
+        "measurementMode": "simulated_telemetry",
+        "telemetryLabel": "DATA_UJI_BLACKBOX",
+        "telemetrySource": "test_client",
+        "k3": {
+          "convTimeline": 1,
+          "nSuccess": 1,
+          "nTimeline": 1,
+          "sampleStatus": "insufficient_sample_for_tail_latency"
+        },
+        "k4": {
+          "sampleSize": 100,
+          "medianMs": 33,
+          "p95Ms": 48,
+          "p99Ms": 49,
+          "sampleStatus": "passed"
+        }
+      },
+      "S6": {
+        "scenarioId": "S6",
+        "scenarioName": "End-to-End Audit Coverage",
+        "status": "passed",
+        "startedAt": "2026-06-04T16:48:17.498Z",
+        "finishedAt": "2026-06-04T16:48:18.231Z",
+        "durationMs": 733,
+        "mode": "latest_run",
+        "relatedMetrics": [
+          "K5"
+        ],
+        "outputFile": "outputs/s6-result.json",
+        "evidenceFiles": [
+          "outputs/s6-result.json",
+          "outputs/latest-run-manifest.json"
+        ],
+        "summary": null,
+        "error": null,
+        "orderIds": [],
+        "eventIds": [],
+        "transactionIds": [],
+        "k5": {
+          "metric": "K5",
+          "name": "Cakupan Audit End-to-End",
+          "value": 100,
+          "nTx": 459,
+          "nCompleteAll": 459,
+          "nSuccess": 356,
+          "nCompleteSuccess": 356,
+          "n": 459,
+          "completeCount": 459,
+          "successTotal": 356,
+          "completeSuccessCount": 356,
+          "coverageAll": 100,
+          "coverageSuccess": 100,
+          "breakdown": {
+            "missingWebhook": 0,
+            "statusInconsistent": 0,
+            "ledgerUnbalanced": 0,
+            "missingTimelinePublication": 0
+          },
+          "anomalies": [],
+          "threshold": {
+            "coverageAll": 95,
+            "coverageAllMin": 95,
+            "coverageSuccess": 99,
+            "coverageSuccessMin": 99,
+            "minTransactionsForFinalCoverage": 50
+          },
+          "sampleEligible": true,
+          "sampleStatus": "sufficient_sample",
+          "interpretationNote": null,
+          "passed": true,
+          "status": "passed",
+          "window": {
+            "from": null,
+            "to": null,
+            "orderPrefix": null,
+            "orderIds": []
+          }
+        }
+      }
+    },
+    "bab4Eligibility": {
+      "local_injection": "conditional_for_K1_K5_only",
+      "real_midtrans_sandbox": "eligible_for_K2_when_providerKnown_and_payment_status_valid",
+      "simulated_sse_telemetry": "conditional_for_K4_telemetry_validation",
+      "simulated_telemetry": "conditional_for_K4_blackbox_telemetry_validation"
+    }
+  },
+  "testModes": {
+    "S1": "local_injection",
+    "S2": "local_injection",
+    "S3": "local_injection",
+    "S4": "real",
+    "S5": "simulated_telemetry",
+    "S6": "audit_coverage"
+  },
+  "k4MeasurementMode": "simulated_telemetry",
+  "bab4Eligibility": {
+    "local_injection": "conditional_for_K1_K5_only",
+    "real_midtrans_sandbox": "eligible_for_K2_when_providerKnown_and_payment_status_valid",
+    "simulated_telemetry": "conditional_for_K4_blackbox_telemetry_validation"
+  }
+}

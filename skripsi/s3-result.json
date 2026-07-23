@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-06-04T16:48:07.190Z",
+  "scenarioId": "S3",
+  "scenarioName": "Out-of-Order Event",
+  "status": "passed",
+  "startedAt": "2026-06-04T16:48:03.100Z",
+  "finishedAt": "2026-06-04T16:48:07.188Z",
+  "durationMs": 4088,
+  "relatedMetrics": [
+    "K1",
+    "K5"
+  ],
+  "outputFile": "outputs/s3-result.json",
+  "evidenceFiles": [
+    "outputs/s3-result.json",
+    "outputs/latest-run-manifest.json"
+  ],
+  "summary": "orderIds=1",
+  "error": null,
+  "orderIds": [
+    "BLKBOX-20260604-164751-S3-1780591683247"
+  ],
+  "transactionIds": [],
+  "eventIds": [],
+  "mode": "local_injection",
+  "measurementMode": null
+}
